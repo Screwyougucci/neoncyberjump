@@ -92,8 +92,12 @@ function targetAt(x,y){try{const d=frame.contentDocument;if(!d)return null;const
 function fire(type,x,y,button){
  const p=targetAt(x,y);if(!p)return false;const opts={bubbles:true,cancelable:true,view:p.w,clientX:p.px,clientY:p.py,button:button||0,buttons:type==="pointerup"||type==="mouseup"?0:1,pointerId:1,pointerType:"mouse",isPrimary:true};
  const el=p.target;
- try{if(typeof p.w.PointerEvent==="function")el.dispatchEvent(new p.w.PointerEvent(type,opts));}catch(e){}
- const mouseType=type.replace("pointer","mouse");try{el.dispatchEvent(new p.w.MouseEvent(mouseType,opts));}catch(e){}
+ if(type.indexOf("pointer")===0){
+  try{if(typeof p.w.PointerEvent==="function")el.dispatchEvent(new p.w.PointerEvent(type,opts));}catch(e){}
+  const mouseType=type.replace("pointer","mouse");try{el.dispatchEvent(new p.w.MouseEvent(mouseType,opts));}catch(e){}
+ }else{
+  try{el.dispatchEvent(new p.w.MouseEvent(type,opts));}catch(e){}
+ }
  lastTarget=el;return true;
 }
 const pad=document.getElementById("touchpad"),cursor=document.getElementById("pad-cursor");
@@ -107,7 +111,7 @@ function clickAt(button){const p=targetAt(lastPoint.x,lastPoint.y);if(!p)return;
 document.getElementById("left-click").onclick=()=>clickAt(0);document.getElementById("right-click").onclick=()=>clickAt(2);
 function scroll(n){const p=targetAt(lastPoint.x,lastPoint.y);if(p){const el=p.target;el.dispatchEvent(new p.w.WheelEvent("wheel",{bubbles:true,deltaY:n,deltaMode:0}));}}
 document.getElementById("scroll-up").onclick=()=>scroll(-120);document.getElementById("scroll-down").onclick=()=>scroll(120);
-function key(k){try{const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d)return;const target=d.activeElement||d.body;const o={key:k,code:k===" "?"Space":k,bubbles:true,cancelable:true};target.dispatchEvent(new w.KeyboardEvent("keydown",o));w.dispatchEvent(new w.KeyboardEvent("keydown",o));target.dispatchEvent(new w.KeyboardEvent("keyup",o));w.dispatchEvent(new w.KeyboardEvent("keyup",o));w.focus();}catch(e){}}
+function key(k){try{const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d)return;const target=d.activeElement||d.body;const o={key:k,code:k===" "?"Space":k,bubbles:true,cancelable:true};target.dispatchEvent(new w.KeyboardEvent("keydown",o));target.dispatchEvent(new w.KeyboardEvent("keyup",o));w.focus();}catch(e){}}
 document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>key(b.dataset.key)));
 frame.addEventListener("load",()=>{try{frame.contentWindow.focus();}catch(e){}});
 load(games[0]);render();
