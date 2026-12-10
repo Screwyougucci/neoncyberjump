@@ -58,7 +58,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for slug, name, desc, icon, licence, url, entry in GAMES:
             out = root / slug
-            if not out.exists() or slug == "fire-n-ice":
+            if not out.exists() or (slug == "fire-n-ice" and not (out / "assets").exists()):
                 if out.exists():
                     shutil.rmtree(out)
                 repo = Path(tmp) / slug
