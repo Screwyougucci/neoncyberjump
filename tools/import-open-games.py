@@ -58,7 +58,9 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for slug, name, desc, icon, licence, url, entry in GAMES:
             out = root / slug
-            if not out.exists():
+            if not out.exists() or slug == "fire-n-ice":
+                if out.exists():
+                    shutil.rmtree(out)
                 repo = Path(tmp) / slug
                 subprocess.run(["git", "clone", "--depth", "1", url, str(repo)], check=True)
                 source_entry = repo / entry
@@ -92,6 +94,13 @@ def main():
                     vendor.mkdir(exist_ok=True)
                     urllib.request.urlretrieve("https://code.jquery.com/jquery-3.2.1.min.js", vendor / "jquery-3.2.1.min.js")
             added.append((slug, name, desc, icon, licence, url))
+    # Reapply compatibility patches even when game files already exist in the branch.
+    for game_dir in root.iterdir():
+        if not game_dir.is_dir() or game_dir.name == "vendor":
+            continue
+        for file in game_dir.rglob("*"):
+            if file.is_file() and file.suffix.lower() in (".html", ".htm", ".css"):
+                patch_file(file, game_dir.name)
     # Vercel cleanUrls removes /index.html; pin every game page's asset base.
     for game_dir in root.iterdir():
         if not game_dir.is_dir() or game_dir.name == "vendor":
