@@ -48,6 +48,8 @@ def patch_file(path, slug):
     if slug == "chordomatic":
         text = text.replace("https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js", "vendor/jquery-3.2.1.min.js")
         text = re.sub(r'<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^>]*>', "", text, flags=re.I)
+    if slug == "classic-pool":
+        text = text.replace(".script('script/", ".script('/games/classic-pool/script/")
     path.write_text(text, encoding="utf-8")
 
 def main():
@@ -63,13 +65,20 @@ def main():
                 if not source_entry.is_file():
                     raise FileNotFoundError(source_entry)
                 source_root = source_entry.parent
-                shutil.copytree(source_root, out, ignore=shutil.ignore_patterns(".git", ".github", "node_modules", ".DS_Store"))
-                if source_root != repo:
-                    for item in repo.iterdir():
-                        if item.is_file() and item.name.lower().startswith(("license", "copying")):
-                            shutil.copy2(item, out / item.name)
-                if source_entry.name != "index.html":
-                    (out / source_entry.name).rename(out / "index.html")
+                if slug == "fire-n-ice":
+                    subprocess.run(["npm", "install", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=repo, check=True)
+                    subprocess.run(["npm", "run", "build"], cwd=repo, check=True)
+                    shutil.copytree(repo / "dist", out, ignore=shutil.ignore_patterns(".DS_Store"))
+                    shutil.copy2(repo / "LICENSE", out / "LICENSE")
+                    shutil.copytree(repo / "src", out / "source", ignore=shutil.ignore_patterns("__tests__"))
+                else:
+                    shutil.copytree(source_root, out, ignore=shutil.ignore_patterns(".git", ".github", "node_modules", ".DS_Store"))
+                    if source_root != repo:
+                        for item in repo.iterdir():
+                            if item.is_file() and item.name.lower().startswith(("license", "copying")):
+                                shutil.copy2(item, out / item.name)
+                    if source_entry.name != "index.html":
+                        (out / source_entry.name).rename(out / "index.html")
                 commit = run(["git", "rev-parse", "HEAD"], repo)
                 (out / "SOURCE.md").write_text(
                     f"# {name}\n\nUpstream: {url}\nPinned upstream commit: {commit}\n"
