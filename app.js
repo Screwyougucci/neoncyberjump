@@ -10,7 +10,7 @@ document.querySelectorAll('[data-url]').forEach(b=>b.addEventListener('click',()
 document.getElementById('browser-back').onclick=()=>{if(pos>0){pos--;navigate(history[pos],false)}};
 document.getElementById('browser-forward').onclick=()=>{if(pos<history.length-1){pos++;navigate(history[pos],false)}};
 document.getElementById('browser-reload').onclick=()=>{if(frame.src)frame.src=frame.src};
-document.getElementById('browser-home').onclick=()=>{frame.hidden=true;welcome.hidden=false;addr.value='';status.textContent='Ready'};
+document.getElementById('browser-home').onclick=()=>{frame.hidden=true;welcome.hidden=false;addr.value='';status.textContent='Ready'};document.getElementById('browser-newtab').onclick=()=>{if(frame.src&&frame.src!=='about:blank')window.open(frame.src,'_blank','noopener,noreferrer');else if(addr.value.trim())window.open(/^https?:\\/\\//i.test(addr.value)?addr.value:'https://'+addr.value,'_blank','noopener,noreferrer')};
 frame.addEventListener('load',()=>{if(!frame.hidden)status.textContent='Page loaded (if the site permits embedding)'});
 const name=document.getElementById('chat-name'),input=document.getElementById('chat-input'),log=document.getElementById('chat-log'),chatStatus=document.getElementById('chat-status'),count=document.getElementById('char-count');name.value=localStorage.getItem('gc-name')||'';name.addEventListener('change',()=>localStorage.setItem('gc-name',name.value.trim().slice(0,24)));input.addEventListener('input',()=>count.textContent=input.value.length+' / 300');
 let es=null,poll=null,lastSignature='';
