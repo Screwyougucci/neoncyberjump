@@ -27,9 +27,11 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 .pad-actions{display:flex;gap:8px;margin-top:8px}.pad-actions button{flex:1;font-size:11px}.key-row{display:flex;justify-content:center;gap:6px;margin-top:8px}.key{min-width:38px;padding:8px 10px;font-size:11px}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 2px 2px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.player{position:static}.catalog{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}#game-frame{height:min(58vh,520px)}}
 @media(max-width:520px){header{padding:13px 15px}.intro{display:block}.search{margin-top:16px;width:100%}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card{min-height:120px;padding:13px}main{padding:20px 13px 36px}}
+ .preview-warning{padding:9px 16px;background:#29231a;border-bottom:1px solid #6e5730;color:#f5dfb2;text-align:center;font-size:12px;line-height:1.5}.preview-warning a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
 </style>
 </head>
 <body>
+<div class="preview-warning">Preview build — this version is still being tested. For the working GC site, visit <a href="https://retro-web-proxy.vercel.app/">retro-web-proxy.vercel.app</a>.</div>
 <header><div class="brand">GC <span>/ ARCADE</span></div><div class="head-actions"><a class="back" href="../index.html#games">← Back to GC</a></div></header>
 <main>
 <div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Games are stored in this GC project and served from this site. Search the collection, then play in the built-in player.</p></div><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"></div>
