@@ -1,3 +1,4 @@
+# Re-run the import after importer changes so the preview branch contains built game assets.
 name: Import licensed browser games
 
 on:
