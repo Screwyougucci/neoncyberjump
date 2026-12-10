@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Import individually licensed browser games into GC's local arcade."""
-import json, os, re, shutil, subprocess, tempfile, urllib.request
+import json, re, shutil, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 GAMES = [
@@ -29,23 +29,25 @@ def run(args, cwd=None):
     return subprocess.check_output(args, cwd=cwd, text=True).strip()
 
 def patch_file(path, slug):
-    try: text = path.read_text(encoding="utf-8")
-    except (UnicodeDecodeError, OSError): return
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        return
     if slug == "tower":
-        text = re.sub(r'<script async src="https://www\\.googletagmanager\\.com/gtag/js[^"]*"></script><script>.*?gtag\\("config","G-YCWZ8ZDCH2"\\)</script>', "", text, flags=re.S)
+        text = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js[^"]*"></script><script>.*?</script>', "", text, flags=re.S)
     if slug == "fire-n-ice":
-        text = re.sub(r'<link[^>]+(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com)[^>]*>', "", text, flags=re.I)
+        text = re.sub(r'<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^>]*>', "", text, flags=re.I)
     if slug == "html5-hearts":
-        text = re.sub(r'\\n\\s*<script>\\s*\\(function\\(i,s,o,g,r,a,m\\).*?</script>', "", text, flags=re.S)
-        text = re.sub(r'<img[^>]+s3\\.amazonaws\\.com/github/ribbons[^>]*>', "", text, flags=re.I)
+        text = re.sub(r'<script>\s*\(function\(i,s,o,g,r,a,m\).*?</script>', "", text, flags=re.S)
+        text = re.sub(r'<img[^>]+s3\.amazonaws\.com/github/ribbons[^>]*>', "", text, flags=re.I)
     if slug == "ns-shaft":
-        text = re.sub(r'\\n\\s*<script>\\s*~function\\(\\)\\{.*?var Game = window\\.Game;.*?</script>', "", text, flags=re.S)
-        text = re.sub(r'<img[^>]+static\\.fouryes\\.com/smile\\.gif[^>]*>', "", text, flags=re.I)
+        text = re.sub(r'<script>\s*~function\(\)\{.*?var Game = window\.Game;.*?</script>', "", text, flags=re.S)
+        text = re.sub(r'<img[^>]+static\.fouryes\.com/smile\.gif[^>]*>', "", text, flags=re.I)
     if slug == "javascript-piano":
-        text = re.sub(r'<a href="https://twitter\\.com/share"[^>]*>.*?</a>\\s*<script>!function\\(d,s,id\\).*?</script>', "", text, flags=re.S)
+        text = re.sub(r'<a href="https://twitter\.com/share"[^>]*>.*?</a>\s*<script>!function\(d,s,id\).*?</script>', "", text, flags=re.S)
     if slug == "chordomatic":
         text = text.replace("https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js", "vendor/jquery-3.2.1.min.js")
-        text = re.sub(r'<link[^>]+(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com)[^>]*>', "", text, flags=re.I)
+        text = re.sub(r'<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^>]*>', "", text, flags=re.I)
     path.write_text(text, encoding="utf-8")
 
 def main():
@@ -54,46 +56,52 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for slug, name, desc, icon, licence, url, entry in GAMES:
             out = root / slug
-            if out.exists():
-                added.append((slug, name, desc, icon, licence, url))
-                continue
-            repo = Path(tmp) / slug
-            subprocess.run(["git","clone","--depth","1",url,str(repo)], check=True)
-            source_entry = repo / entry
-            if not source_entry.is_file(): raise FileNotFoundError(source_entry)
-            source_root = source_entry.parent
-            shutil.copytree(source_root, out, ignore=shutil.ignore_patterns(".git",".github","node_modules",".DS_Store"))
-            if source_root != repo:
-                for item in repo.iterdir():
-                    if item.is_file() and item.name.lower().startswith(("license","copying")):
-                        shutil.copy2(item, out / item.name)
-            if source_entry.name != "index.html":
-                (out / source_entry.name).rename(out / "index.html")
-            commit = run(["git","rev-parse","HEAD"], repo)
-            (out / "SOURCE.md").write_text(
-                f"# {name}\\n\\nUpstream: {url}\\nPinned upstream commit: {commit}\\n"
-                f"Declared licence: {licence}\\nThe original licence/copyright file is retained here.\\n"
-                "All playable files are hosted by GC.\\n", encoding="utf-8")
-            for file in out.rglob("*"):
-                if file.is_file() and file.suffix.lower() in (".html",".htm",".css"):
-                    patch_file(file, slug)
-            if slug == "chordomatic":
-                vendor = out / "vendor"; vendor.mkdir(exist_ok=True)
-                urllib.request.urlretrieve("https://code.jquery.com/jquery-3.2.1.min.js", vendor / "jquery-3.2.1.min.js")
+            if not out.exists():
+                repo = Path(tmp) / slug
+                subprocess.run(["git", "clone", "--depth", "1", url, str(repo)], check=True)
+                source_entry = repo / entry
+                if not source_entry.is_file():
+                    raise FileNotFoundError(source_entry)
+                source_root = source_entry.parent
+                shutil.copytree(source_root, out, ignore=shutil.ignore_patterns(".git", ".github", "node_modules", ".DS_Store"))
+                if source_root != repo:
+                    for item in repo.iterdir():
+                        if item.is_file() and item.name.lower().startswith(("license", "copying")):
+                            shutil.copy2(item, out / item.name)
+                if source_entry.name != "index.html":
+                    (out / source_entry.name).rename(out / "index.html")
+                commit = run(["git", "rev-parse", "HEAD"], repo)
+                (out / "SOURCE.md").write_text(
+                    f"# {name}\n\nUpstream: {url}\nPinned upstream commit: {commit}\n"
+                    f"Declared licence: {licence}\nThe original licence/copyright file is retained here.\n"
+                    "All playable files are hosted by GC.\n", encoding="utf-8")
+                for file in out.rglob("*"):
+                    if file.is_file() and file.suffix.lower() in (".html", ".htm", ".css"):
+                        patch_file(file, slug)
+                if slug == "chordomatic":
+                    vendor = out / "vendor"
+                    vendor.mkdir(exist_ok=True)
+                    urllib.request.urlretrieve("https://code.jquery.com/jquery-3.2.1.min.js", vendor / "jquery-3.2.1.min.js")
             added.append((slug, name, desc, icon, licence, url))
     hub = root / "index.html"
     html = hub.read_text(encoding="utf-8")
-    marker = '["word-game","Word Search","Words · find every word","🔤"]\\n];'
-    if marker not in html and not all(f'"{x[0]}"' in html for x in added):
-        raise RuntimeError("Expected game catalogue insertion point not found")
+    marker = '["word-game","Word Search","Words · find every word","🔤"]\n];'
     if marker in html:
-        rows = ",\\n".join(json.dumps([slug,name,desc,icon], ensure_ascii=False) for slug,name,desc,icon,_,_ in added)
-        html = html.replace(marker, '["word-game","Word Search","Words · find every word","🔤"],\\n' + rows + "\\n];")
+        rows = ",\n".join(json.dumps([slug, name, desc, icon], ensure_ascii=False) for slug, name, desc, icon, _, _ in added)
+        html = html.replace(marker, '["word-game","Word Search","Words · find every word","🔤"],\n' + rows + "\n];")
         hub.write_text(html, encoding="utf-8")
-    readme = ["# GC local game library","","## 43 locally hosted titles","","The arcade includes 24 original self-contained games and 19 additional browser games imported from public GitHub projects. Gameplay files are served from this repository; GC does not embed upstream game pages.","","## Additional imports",""]
-    for slug,name,desc,icon,lic,url in added:
-        readme.append(f"- {name} ({slug}) — {lic} — {url.removesuffix('.git')}")
-    readme += ["","## Existing original games","","The original 24 titles are from bytenimble/free-html5-games under MIT. Their licence is retained in vendor/HTML5-Games-Studio-LICENSE.txt.","","## Licensing and hosting","","Each imported folder contains SOURCE.md with its upstream URL and pinned commit, plus the original licence/copyright file. GPL and AGPL source files and notices are retained. Optional analytics and remote decorative assets are removed where practical; gameplay assets are served locally.","","Hypackel titles are not copied wholesale because its main upstream repository expressly prohibits unauthorized duplication. Individual titles may be added only with permission or a separately verified compatible licence."]
-    (root / "README.md").write_text("\\n".join(readme)+"\\n", encoding="utf-8")
+    elif not all(f'"{slug}"' in html for slug, *_ in added):
+        raise RuntimeError("Expected game catalogue insertion point not found")
+    readme = ["# GC local game library", "", "## 43 locally hosted titles", "",
+        "The arcade includes 24 original self-contained games and 19 additional browser games imported from public GitHub projects. Gameplay files are served from this repository; GC does not embed upstream game pages.", "", "## Additional imports", ""]
+    for slug, name, desc, icon, licence, url in added:
+        readme.append(f"- {name} ({slug}) — {licence} — {url.removesuffix('.git')}")
+    readme += ["", "## Existing original games", "",
+        "The original 24 titles are from bytenimble/free-html5-games under MIT. Their licence is retained in vendor/HTML5-Games-Studio-LICENSE.txt.", "",
+        "## Licensing and hosting", "",
+        "Each imported folder contains SOURCE.md with its upstream URL and pinned commit, plus the original licence/copyright file. GPL and AGPL source files and notices are retained. Optional analytics and remote decorative assets are removed where practical; gameplay assets are served locally.", "",
+        "Hypackel titles are not copied wholesale because its main upstream repository expressly prohibits unauthorized duplication. Individual titles may be added only with permission or a separately verified compatible licence."]
+    (root / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()
