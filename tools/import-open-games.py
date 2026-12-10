@@ -83,6 +83,21 @@ def main():
                     vendor.mkdir(exist_ok=True)
                     urllib.request.urlretrieve("https://code.jquery.com/jquery-3.2.1.min.js", vendor / "jquery-3.2.1.min.js")
             added.append((slug, name, desc, icon, licence, url))
+    # Vercel cleanUrls removes /index.html; pin every game page's asset base.
+    for game_dir in root.iterdir():
+        if not game_dir.is_dir() or game_dir.name == "vendor":
+            continue
+        for page in list(game_dir.rglob("*.html")) + list(game_dir.rglob("*.htm")):
+            try:
+                page_text = page.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            base_tag = f'<base href="/games/{game_dir.name}/">'
+            if re.search(r'<base\\b', page_text, flags=re.I):
+                page_text = re.sub(r'<base\\b[^>]*>', base_tag, page_text, count=1, flags=re.I)
+            else:
+                page_text = re.sub(r'(<head\\b[^>]*>)', r'\\1\\n    ' + base_tag, page_text, count=1, flags=re.I)
+            page.write_text(page_text, encoding="utf-8")
     hub = root / "index.html"
     html = hub.read_text(encoding="utf-8")
     marker = '["word-game","Word Search","Words · find every word","🔤"]\n];'
