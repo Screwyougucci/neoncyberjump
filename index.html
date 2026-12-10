@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><title>GC — Your web, your way</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="#" data-view="home"><span class="brand-mark">G</span><span>GC<span class="brand-dot">.</span><small>YOUR WEB SPACE</small></span></a>
+<div class="side-label">WORKSPACE</div>
+<nav class="nav">
+<button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
+<button class="nav-item" data-view="browser"><span>◎</span> Browser</button>
+<button class="nav-item" data-view="games"><span>▦</span> Games</button>
+<button class="nav-item" data-view="chat"><span>◌</span> Chat <i class="live-dot"></i></button>
+</nav>
+<div class="sidebar-bottom"><div class="status"><i class="live-dot"></i><span>GC services</span><b>ONLINE*</b></div><small>*Portal available; individual services may vary.</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">WELCOME BACK</span><h1 id="page-title">Your space on the web.</h1></div><div class="top-actions"><span class="secure-pill">✦ YOUR GC SPACE</span><button class="avatar" title="GC">G</button></div></header>
+<section class="view active" id="view-home">
+<div class="hero"><div class="hero-copy"><span class="eyebrow">ONE PLACE. THREE POSSIBILITIES.</span><h2>Explore without<br><em>the clutter.</em></h2><p>Your browser, games, and community chat — together in one clean space.</p><div class="hero-actions"><button class="primary" data-view="browser">Open browser <span>↗</span></button><button class="secondary" data-view="games">Explore games</button></div></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="glow-core"><span>GC</span></div><div class="float-card card-a">◎ <span>Browse</span></div><div class="float-card card-b">▦ <span>Play</span></div><div class="float-card card-c">◌ <span>Connect</span></div></div></div>
+<div class="section-head"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Pick up where you want.</h2></div><span class="muted">Choose a destination</span></div>
+<div class="feature-grid">
+<button class="feature-card browser-card" data-view="browser"><span class="feature-icon">◎</span><span class="feature-tag">01 / EXPLORE</span><h3>GC Browser</h3><p>A focused browser workspace with search, navigation, and tabs.</p><span class="card-link">Launch browser ↗</span></button>
+<button class="feature-card games-card" data-view="games"><span class="feature-icon">▦</span><span class="feature-tag">02 / PLAY</span><h3>Games</h3><p>Jump into the community game library and find something fun.</p><span class="card-link">Browse games ↗</span></button>
+<button class="feature-card chat-card" data-view="chat"><span class="feature-icon">◌</span><span class="feature-tag">03 / CONNECT</span><h3>GC Chat</h3><p>Catch up with the GC community and send a message.</p><span class="card-link">Open chat ↗</span></button>
+</div>
+<footer>GC <span>·</span> Built for exploring.</footer>
+</section>
+<section class="view" id="view-browser">
+<div class="panel browser-panel"><div class="panel-heading"><div><span class="eyebrow">GC BROWSER</span><h2>Go somewhere.</h2></div><span class="service-chip"><i class="live-dot"></i> Browser workspace</span></div>
+<div class="browser-toolbar"><button id="browser-back" title="Back">←</button><button id="browser-forward" title="Forward">→</button><button id="browser-reload" title="Reload">↻</button><form id="address-form"><span>⌕</span><input id="address" placeholder="Search or enter a website address" autocomplete="url"><button class="go-button">Go ↗</button></form><button id="browser-home" title="Home">⌂</button></div>
+<div class="browser-shortcuts"><button data-url="https://example.com">Example</button><button data-url="https://wikipedia.org">Wikipedia</button><button data-url="https://neocities.org">Neocities</button><button data-url="https://hypackellite.github.io/library.html">Games</button></div>
+<div class="browser-stage"><div id="browser-welcome" class="browser-welcome"><div class="welcome-symbol">◎</div><h3>Your next stop starts here.</h3><p>Enter a website or search term above to navigate.</p><small>Some sites block embedding or proxy access.</small></div><iframe id="browser-frame" title="GC Browser content" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-downloads" hidden></iframe></div>
+<div class="browser-foot"><span id="browser-status">Ready</span><span>GC Browser · Web content may have its own restrictions</span></div>
+</div>
+</section>
+<section class="view" id="view-games"><div class="panel embed-panel"><div class="panel-heading"><div><span class="eyebrow">GC ARCADE</span><h2>Find your next game.</h2><p class="muted">Community game library</p></div><a class="out-link" href="https://hypackellite.github.io/" target="_blank" rel="noopener">Open library ↗</a></div><iframe class="games-frame" src="https://hypackellite.github.io/library.html" title="Games library" loading="lazy" allow="fullscreen"></iframe></div></section>
+<section class="view" id="view-chat"><div class="panel chat-panel"><div class="panel-heading"><div><span class="eyebrow">GC COMMUNITY</span><h2>Say hello.</h2><p class="muted">Keep it kind. Keep it GC.</p></div><span class="service-chip"><i class="live-dot"></i> Community chat</span></div><div class="chat-identity"><label for="chat-name">Your display name</label><input id="chat-name" maxlength="24" placeholder="Choose a name"></div><div id="chat-log" class="chat-log" aria-live="polite"><div class="empty-chat"><span>◌</span><h3>Welcome to GC Chat</h3><p>Messages will appear here.</p></div></div><form id="chat-form" class="chat-compose"><input id="chat-input" maxlength="300" placeholder="Write a message…" autocomplete="off"><span id="char-count">0 / 300</span><button class="primary">Send ↗</button></form><div id="chat-status" class="chat-status">Connecting to chat…</div></div></section>
+</main></div>
+<script src="app.js"></script>
+</body></html>
