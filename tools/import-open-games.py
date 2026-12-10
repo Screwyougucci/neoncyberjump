@@ -93,10 +93,10 @@ def main():
             except (UnicodeDecodeError, OSError):
                 continue
             base_tag = f'<base href="/games/{game_dir.name}/">'
-            if re.search(r'<base\\b', page_text, flags=re.I):
-                page_text = re.sub(r'<base\\b[^>]*>', base_tag, page_text, count=1, flags=re.I)
+            if re.search(r'<base\b', page_text, flags=re.I):
+                page_text = re.sub(r'<base\b[^>]*>', base_tag, page_text, count=1, flags=re.I)
             else:
-                page_text = re.sub(r'(<head\\b[^>]*>)', r'\\1\\n    ' + base_tag, page_text, count=1, flags=re.I)
+                page_text = re.sub(r'(<head\b[^>]*>)', r'\1\n    ' + base_tag, page_text, count=1, flags=re.I)
             page.write_text(page_text, encoding="utf-8")
     hub = root / "index.html"
     html = hub.read_text(encoding="utf-8")
