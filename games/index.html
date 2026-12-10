@@ -85,7 +85,7 @@ function render(){
   b.append(icon,name,desc);b.addEventListener("click",()=>load(g));catalog.append(b);
  });
 }
-function load(g){selected=g[0];title.textContent=g[1];frame.src="./"+g[0]+"/index.html";render();}
+function load(g){selected=g[0];title.textContent=g[1];frame.src="/games/"+g[0]+"/index.html";render();}
 search.addEventListener("input",render);
 document.getElementById("fullscreen").addEventListener("click",()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
 function targetAt(x,y){try{const d=frame.contentDocument;if(!d)return null;const w=frame.contentWindow;const px=Math.max(0,Math.min(w.innerWidth-1,x*w.innerWidth));const py=Math.max(0,Math.min(w.innerHeight-1,y*w.innerHeight));return {d,w,px,py,target:d.elementFromPoint(px,py)||d.body};}catch(e){return null;}}
