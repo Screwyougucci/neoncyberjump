@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: gc-wisp-relay
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: gc-wisp-relay
+    rootDir: wisp-relay
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAX_WISP_CONNECTIONS
+        value: "250"
