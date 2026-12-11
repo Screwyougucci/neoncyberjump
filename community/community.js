@@ -6,20 +6,59 @@ if(!window.supabase||!cfg||!key||cfg.includes('PASTE_')||key.includes('PASTE_'))
  setup.hidden=false;authView.hidden=true;communityView.hidden=true;return;
 }
 const db=window.supabase.createClient(cfg,key);
-let user=null,authMode='login',activePanel='forum',activeConversation=null,poll=null;
+let user=null,authMode='login',activePanel='forum',activeConversation=null,poll=null,chatBusy=false;
 const say=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
 const esc=s=>String(s??'');
 const date=s=>new Date(s).toLocaleString();
 function authTab(mode){authMode=mode;document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===mode));$('auth-password').autocomplete=mode==='signup'?'new-password':'current-password';$('auth-submit').textContent=mode==='signup'?'Create account':'Log in';say('auth-feedback','');}
 document.querySelectorAll('[data-auth-tab]').forEach(b=>b.addEventListener('click',()=>authTab(b.dataset.authTab)));
-function showPanel(panel){activePanel=panel;['forum','messages','safety'].forEach(p=>{$(p+'-panel').hidden=p!==panel;document.querySelector('[data-panel="'+p+'"]').classList.toggle('active',p===panel)});if(panel==='forum')loadPosts();if(panel==='messages')loadConversations();if(panel==='safety')loadBlocks();}
-async function enterApp(){const {data,error}=await db.auth.getUser();if(error||!data.user){authView.hidden=false;communityView.hidden=true;return}user=data.user;const {data:profile}=await db.from('profiles').select('username').eq('id',user.id).maybeSingle();$('account-label').textContent=profile?.username?'@'+profile.username:'Signed in';authView.hidden=true;communityView.hidden=false;showPanel(activePanel);if(poll)clearInterval(poll);poll=setInterval(()=>{if(activePanel==='messages')loadConversations(true);},5000);}
+function showPanel(panel){activePanel=panel;['forum','community-chat','messages','safety'].forEach(p=>{$(p+'-panel').hidden=p!==panel;document.querySelector('[data-panel="'+p+'"]').classList.toggle('active',p===panel)});if(panel==='forum')loadPosts();if(panel==='community-chat')loadCommunityMessages();if(panel==='messages')loadConversations();if(panel==='safety')loadBlocks();}
+async function enterApp(){const {data,error}=await db.auth.getUser();if(error||!data.user){authView.hidden=false;communityView.hidden=true;return}user=data.user;const {data:profile}=await db.from('profiles').select('username').eq('id',user.id).maybeSingle();$('account-label').textContent=profile?.username?'@'+profile.username:'Signed in';authView.hidden=true;communityView.hidden=false;showPanel(activePanel);if(poll)clearInterval(poll);poll=setInterval(()=>{if(activePanel==='messages')loadConversations(true);if(activePanel==='community-chat')loadCommunityMessages(true);},3000);}
 $('auth-form').addEventListener('submit',async e=>{e.preventDefault();const username=$('auth-username').value.trim(),password=$('auth-password').value;const btn=$('auth-submit');btn.disabled=true;say('auth-feedback','Please wait…');try{if(!/^[A-Za-z0-9_]{3,20}$/.test(username))throw Error('Username must be 3–20 letters, numbers, or underscores.');const email=username.toLowerCase()+'@gc-arcade.invalid';if(authMode==='signup'){const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(!data.session){say('auth-feedback','Account created, but email confirmation is enabled. GC uses username-only sign-in, so an administrator must turn off Confirm email in Supabase before this account can log in.');return;}await enterApp();}else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await enterApp();}}catch(err){const message=String(err?.message||'');const duplicate=err?.code==='23505'||/duplicate key|profiles_username_lower_unique|username.*already/i.test(message);if(authMode==='signup'&&(duplicate||/Database error saving new user/i.test(message))){say('auth-feedback','That username is already taken. Please choose a different username.');}else{say('auth-feedback',message||'Could not complete sign in.');}}finally{btn.disabled=false;}});
 $('logout').addEventListener('click',async()=>{if(poll)clearInterval(poll);await db.auth.signOut();user=null;activeConversation=null;authView.hidden=false;communityView.hidden=true;$('account-label').textContent='Not signed in';});
 document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.panel)));
 $('new-post').addEventListener('click',()=>{$('post-form').hidden=false;$('post-title').focus();});
 $('cancel-post').addEventListener('click',()=>{$('post-form').hidden=true;$('post-form').reset();});
 $('post-form').addEventListener('submit',async e=>{e.preventDefault();const title=$('post-title').value.trim(),body=$('post-body').value.trim();if(!title||!body)return;const {error}=await db.from('forum_posts').insert({author_id:user.id,title,body});if(error){say('post-feedback',error.message);return}$('post-form').reset();$('post-form').hidden=true;await loadPosts();});
+
+async function loadCommunityMessages(quiet=false){
+ if(!user||chatBusy)return;chatBusy=true;
+ const root=$('community-chat-log');
+ try{
+  const {data,error}=await db.from('community_messages').select('id,body,created_at,author_id,profiles!community_messages_author_id_fkey(username)').order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;
+  const messages=(data||[]).reverse();root.replaceChildren();
+  if(!messages.length)root.innerHTML='<div class="empty">No messages yet. Be the first to say hello!</div>';
+  messages.forEach(m=>{
+   const card=document.createElement('article');card.className='public-chat-message';
+   const meta=document.createElement('div');meta.className='public-chat-meta';
+   const who=document.createElement('b');who.textContent='@'+(m.profiles?.username||'member');
+   const when=document.createElement('time');when.textContent=date(m.created_at);meta.append(who,when);
+   const body=document.createElement('p');body.textContent=m.body;card.append(meta,body);
+   if(m.author_id!==user.id){
+    const report=document.createElement('button');report.className='text-button';report.textContent='Report';
+    report.addEventListener('click',()=>{showPanel('safety');$('report-username').value=m.profiles?.username||'';$('report-details').value='Reporting community chat message #'+m.id;});
+    card.append(report);
+   }
+   root.append(card);
+  });
+  if(!quiet)say('community-chat-status','Connected · refreshes automatically');
+  root.scrollTop=root.scrollHeight;
+ }catch(err){
+  if(!quiet)say('community-chat-status','Chat unavailable: '+(err.message||'check database setup'));
+  if(!root.childElementCount)root.innerHTML='<div class="empty">Could not load community chat. Please refresh or try again.</div>';
+ }finally{chatBusy=false;}
+}
+$('community-chat-form').addEventListener('submit',async e=>{
+ e.preventDefault();const body=$('community-chat-input').value.trim();if(!body||!user)return;
+ const button=$('community-chat-form').querySelector('button');button.disabled=true;
+ const {error}=await db.from('community_messages').insert({author_id:user.id,body});
+ if(error){say('community-chat-status','Message not sent: '+error.message);button.disabled=false;return;}
+ $('community-chat-input').value='';$('community-chat-count').textContent='0 / 1000';
+ say('community-chat-status','Message sent');button.disabled=false;await loadCommunityMessages();
+});
+$('community-chat-input').addEventListener('input',()=>say('community-chat-count',$('community-chat-input').value.length+' / 1000'));
+
 async function loadPosts(){if(!user)return;const {data,error}=await db.from('forum_posts').select('id,title,body,created_at,author_id,profiles!forum_posts_author_id_fkey(username),forum_replies(id,body,created_at,author_id,profiles!forum_replies_author_id_fkey(username))').order('created_at',{ascending:false}).limit(50);const root=$('posts');root.replaceChildren();if(error){root.textContent='Could not load forum posts: '+error.message;return}if(!data?.length){root.innerHTML='<div class="empty">No discussions yet. Start the first one.</div>';return}data.forEach(post=>{const card=document.createElement('article');card.className='post';const head=document.createElement('div');head.className='post-meta';const author=document.createElement('b');author.textContent='@'+(post.profiles?.username||'member');const when=document.createElement('span');when.textContent=date(post.created_at);head.append(author,when);const h=document.createElement('h3');h.textContent=post.title;const p=document.createElement('p');p.className='post-body';p.textContent=post.body;card.append(head,h,p);const replies=document.createElement('div');replies.className='replies';(post.forum_replies||[]).forEach(reply=>{const row=document.createElement('p');const b=document.createElement('b');b.textContent='@'+(reply.profiles?.username||'member')+' ';const t=document.createTextNode(reply.body);row.append(b,t);replies.append(row)});const form=document.createElement('form');form.className='reply-form';const input=document.createElement('input');input.maxLength=5000;input.required=true;input.placeholder='Write a reply…';const btn=document.createElement('button');btn.className='quiet';btn.textContent='Reply';form.append(input,btn);form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;const {error}=await db.from('forum_replies').insert({post_id:post.id,author_id:user.id,body:input.value.trim()});if(error){say('post-feedback',error.message);btn.disabled=false;return}await loadPosts();});const report=document.createElement('button');report.className='text-button';report.textContent='Report post';report.addEventListener('click',()=>{showPanel('safety');$('report-username').value=post.profiles?.username||'';$('report-details').value='Reporting forum post #'+post.id;});card.append(replies,form,report);root.append(card);});}
 $('new-chat-form').addEventListener('submit',async e=>{e.preventDefault();const username=$('chat-username').value.trim();const {data,error}=await db.rpc('gc_start_direct_chat',{p_username:username});if(error){say('message-feedback',error.message);return}activeConversation=data;$('chat-username').value='';await loadConversations();await openConversation(data);});
 async function loadConversations(quiet=false){if(!user)return;const {data:members,error}=await db.from('conversation_members').select('conversation_id,user_id,profiles!conversation_members_user_id_fkey(username)').eq('user_id',user.id);if(error){if(!quiet)say('message-feedback',error.message);return}const ids=(members||[]).map(x=>x.conversation_id);const root=$('chat-list');if(!quiet)root.replaceChildren();if(!ids.length){if(!quiet)root.innerHTML='<div class="empty">No private chats yet. Start one above.</div>';return}const {data:all,error:e2}=await db.from('conversation_members').select('conversation_id,user_id,profiles!conversation_members_user_id_fkey(username)').in('conversation_id',ids);if(e2){say('message-feedback',e2.message);return}const {data:msgs}=await db.from('messages').select('conversation_id,body,created_at').in('conversation_id',ids).order('created_at',{ascending:false});const list=ids.map(id=>{const other=(all||[]).find(m=>m.conversation_id===id&&m.user_id!==user.id);const last=(msgs||[]).find(m=>m.conversation_id===id);return{id,name:other?.profiles?.username||'Member',last:last?.body||'No messages yet',time:last?.created_at||''}}).sort((a,b)=>b.time.localeCompare(a.time));if(quiet){const current=list.find(x=>x.id===activeConversation);if(current){$('thread-title').textContent='@'+current.name;}if(activeConversation)await loadThread(activeConversation);return;}root.replaceChildren();list.forEach(item=>{const b=document.createElement('button');b.className='chat-person'+(item.id===activeConversation?' active':'');b.dataset.conversationId=item.id;const strong=document.createElement('b');strong.textContent='@'+item.name;const small=document.createElement('small');small.textContent=item.last.slice(0,65);b.append(strong,small);b.addEventListener('click',()=>openConversation(item.id,item.name));root.append(b)});if(activeConversation)await loadThread(activeConversation);}
