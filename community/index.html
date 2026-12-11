@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b"><title>GC Community</title><link rel="stylesheet" href="/community/community.css"></head>
+<body><header class="top"><a class="brand" href="/">G<span>C</span><i>.</i></a><nav><a href="/">← Back to GC</a><span id="account-label">Not signed in</span></nav></header>
+<main class="wrap">
+<section id="setup-notice" class="notice" hidden><b>Community setup is not finished yet.</b><p>Connect GC to its Supabase project and add the project URL and public anon key to <code>supabase-config.js</code>. Do not put a service-role key in this website.</p></section>
+<section id="auth-view" class="auth-card">
+<div class="kicker">GC COMMUNITY</div><h1>Find your people.</h1><p class="muted">Create an account to join the forum and start private conversations.</p>
+<div class="tabs"><button class="tab active" data-auth-tab="login">Log in</button><button class="tab" data-auth-tab="signup">Create account</button></div>
+<form id="auth-form"><label id="username-label" hidden>Username<input id="auth-username" minlength="3" maxlength="20" autocomplete="username" placeholder="3–20 letters, numbers, underscores"></label><label>Email<input id="auth-email" type="email" autocomplete="email" required maxlength="254"></label><label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="10" required maxlength="128"></label><p class="hint">Use a unique password. GC will never ask you to share it in a chat.</p><button class="primary" id="auth-submit">Log in</button><p class="feedback" id="auth-feedback" role="status"></p></form>
+</section>
+<section id="community-view" hidden>
+<div class="welcome"><div><div class="kicker">GC COMMUNITY</div><h1>Community hub.</h1><p class="muted">Talk in public threads or take a conversation private.</p></div><button id="logout" class="quiet">Log out</button></div>
+<div class="workspace">
+<aside class="rail"><button class="rail-btn active" data-panel="forum">▤ <span>Forum</span></button><button class="rail-btn" data-panel="messages">✉ <span>Private chats</span></button><button class="rail-btn" data-panel="safety">⚑ <span>Safety</span></button></aside>
+<section id="forum-panel" class="panel">
+<div class="panel-head"><div><div class="kicker">PUBLIC DISCUSSIONS</div><h2>GC Forum</h2><p class="muted">Share ideas, ask questions, and reply to the community.</p></div><button id="new-post" class="primary">New discussion +</button></div>
+<form id="post-form" class="composer" hidden><label>Title<input id="post-title" maxlength="120" required placeholder="What would you like to discuss?"></label><label>Post<textarea id="post-body" maxlength="10000" required rows="4" placeholder="Write your post…"></textarea></label><div class="actions"><button type="button" id="cancel-post" class="quiet">Cancel</button><button class="primary">Publish</button></div><p id="post-feedback" class="feedback"></p></form>
+<div id="posts" class="posts"><div class="empty">Loading discussions…</div></div>
+</section>
+<section id="messages-panel" class="panel" hidden>
+<div class="panel-head"><div><div class="kicker">ONE-TO-ONE MESSAGING</div><h2>Private chats</h2><p class="muted">Only the two members of a conversation can read its messages.</p></div></div>
+<form id="new-chat-form" class="new-chat"><label>Start a chat with a username<input id="chat-username" required minlength="3" maxlength="20" placeholder="Enter exact username"></label><button class="primary">Start chat</button></form>
+<div class="messenger"><div id="chat-list" class="chat-list"><div class="empty">Your conversations will appear here.</div></div><section class="thread"><div id="thread-title" class="thread-title">Choose a conversation</div><div id="thread-messages" class="thread-messages"><div class="empty">Private messages stay between conversation members.</div></div><form id="message-form" class="message-form" hidden><input id="message-text" maxlength="4000" required placeholder="Write a private message…" autocomplete="off"><button class="primary">Send</button></form></section></div><p id="message-feedback" class="feedback"></p>
+</section>
+<section id="safety-panel" class="panel" hidden>
+<div class="kicker">YOUR CONTROL</div><h2>Safety & privacy</h2><div class="safety-grid"><article><h3>Block a member</h3><p class="muted">Blocked members cannot start or continue private messages with you.</p><form id="block-form"><input id="block-username" required maxlength="20" placeholder="Username to block"><button class="quiet">Block member</button></form><div id="blocked-list"></div></article><article><h3>Report a concern</h3><p class="muted">Report harassment, spam, impersonation, or inappropriate content for moderator review.</p><form id="report-form"><label>Username (if known)<input id="report-username" maxlength="20" placeholder="Optional"></label><label>Reason<select id="report-reason"><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="inappropriate">Inappropriate content</option><option value="impersonation">Impersonation</option><option value="other">Other</option></select></label><label>Details<textarea id="report-details" maxlength="2000" rows="3" placeholder="What happened?"></textarea></label><button class="quiet">Submit report</button></form></article></div><p id="safety-feedback" class="feedback"></p><p class="hint">Do not share your home address, school, phone number, passwords, or other private information in public posts or messages. Reports are private to you and the moderation system.</p>
+</section></section></div>
+</section>
+</main><script src="/supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/community/community.js"></script></body></html>
