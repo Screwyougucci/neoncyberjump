@@ -10,8 +10,18 @@ function show(view){
  if(view==='chat')connectChat();
 }
 document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>show(el.dataset.view)));
+const loadingTips=["Hidden archive hint: try the Konami code."," TVA notice: glorious purpose awaits.","Trust no one. Especially triangles.","The cake is a lie. The secret archive is not.","Allons-y. Try a phrase from the Doctor.","Determination opens doors.","Some creepers are friendlier than others.","Press F to pay respects."];
+function addLoadingEasterEggs(frame,status){
+ if(!frame||!status)return;
+ let index=0,timer=null;
+ const start=()=>{status.textContent='Loading… '+loadingTips[index%loadingTips.length];timer=setInterval(()=>{index++;status.textContent='Loading… '+loadingTips[index%loadingTips.length];},2400);};
+ const stop=()=>{if(timer)clearInterval(timer);timer=null;status.textContent='Loaded · hidden secrets are still waiting';};
+ start();frame.addEventListener('load',stop,{once:true});
+}
 const browserFrame=$('browser-frame'),browserStatus=$('browser-status');
-if(browserFrame)browserFrame.addEventListener('load',()=>{if(browserStatus)browserStatus.textContent='GC browser loaded · proxy connection status is shown inside the browser';});
+addLoadingEasterEggs(browserFrame,browserStatus);
+const gamesFrame=$('games-frame'),gamesHints=$('games-loading-hints');
+addLoadingEasterEggs(gamesFrame,gamesHints);
 const name=$('chat-name'),input=$('chat-input'),log=$('chat-log'),chatStatus=$('chat-status'),count=$('char-count'),form=$('chat-form');
 let eventSource=null,pollTimer=null,connecting=false,lastSignature='';
 function savedName(){try{return localStorage.getItem('gc-name')||''}catch{return ''}}
