@@ -34,7 +34,7 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 <div class="preview-warning">Preview build — this version is still being tested. For the working GC site, visit <a href="https://retro-web-proxy.vercel.app/">retro-web-proxy.vercel.app</a>.</div>
 <header><div class="brand">GC <span>/ ARCADE</span></div><div class="head-actions"><a class="back" href="../index.html#games">← Back to GC</a></div></header>
 <main>
-<div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Browse 43 GC-hosted games plus all 357 games from Hypackel’s classic library. Hypackel-hosted games open in the player where allowed; external destinations open separately.</p></div><div class="catalog-controls"><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"><button class="shuffle" id="shuffle-games" type="button" aria-label="Shuffle game catalog">🔀 Shuffle</button></div></div>
+<div class="intro"><div><div class="eyebrow">GC ARCADE · LOADING LIBRARY</div><h1>Pick a game. Stay here.</h1><p>Browse GC-hosted games, Hypackel’s classic library, and additional Hypackel Lite titles. Games remain hosted by their original provider and load inside GC where embedding is allowed.</p></div><div class="catalog-controls"><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"><button class="shuffle" id="shuffle-games" type="button" aria-label="Shuffle game catalog">🔀 Shuffle</button></div></div>
 <div class="layout"><section class="catalog" id="catalog" aria-label="Game catalog"></section>
 <aside class="player"><div class="player-head"><h2 id="game-title">Choose a game</h2><div style="display:flex;gap:7px"><button id="open-game" type="button" hidden>Open separately ↗</button><button id="fullscreen" type="button">Full screen ↗</button></div></div><iframe id="game-frame" title="Selected local game" src="about:blank" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"></iframe>
 <div class="pad-title"><strong>GC Touchpad</strong><small>Controls the selected local game</small></div>
@@ -99,10 +99,10 @@ const eyebrow=document.querySelector(".eyebrow");
 const openGameButton=document.getElementById("open-game");
 let selected=null,lastPoint={x:.5,y:.5},lastTarget=null,currentTarget="";
 function normalizeName(s){return s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
-fetch("/games/hypackel-catalog.json").then(r=>{if(!r.ok)throw new Error("Catalog request failed: "+r.status);return r.json();}).then(entries=>{
+Promise.all([fetch("/games/hypackel-catalog.json"),fetch("/games/hypackel-lite-catalog.json")]).then(async responses=>{const [classicResponse,liteResponse]=responses;if(!classicResponse.ok)throw new Error("Classic catalog request failed: "+classicResponse.status);if(!liteResponse.ok)throw new Error("Hypackel Lite catalog request failed: "+liteResponse.status);const [classicEntries,liteEntries]=await Promise.all([classicResponse.json(),liteResponse.json()]);return classicEntries.concat(liteEntries);}).then(entries=>{
  const existing=new Set(games.map(g=>normalizeName(g[1])));
  const seenIds=new Set(games.map(g=>String(g[0])));
- entries.forEach(g=>{const nameKey=normalizeName(g.name),idKey=String(g.id);if(existing.has(nameKey)||seenIds.has(idKey))return;existing.add(nameKey);seenIds.add(idKey);games.push([g.id,g.name,g.requiresProxy?"Hypackel · may require a separate proxy":"Hypackel · browser game","🎮",g.url,"Hypackel",g.opensExternally,g.imageSrc,g.requiresProxy]);});
+ entries.forEach(g=>{const nameKey=normalizeName(g.name),idKey=String(g.id);if(existing.has(nameKey)||seenIds.has(idKey))return;existing.add(nameKey);seenIds.add(idKey);games.push([g.id,g.name,g.source==="Hypackel Lite"?"Hypackel Lite · browser game":(g.requiresProxy?"Hypackel · may require a separate proxy":"Hypackel · browser game"),"🎮",g.url,"Hypackel",g.opensExternally,g.imageSrc,g.requiresProxy]);});
  shuffleGames();
  eyebrow.textContent="GC + HYPACKEL · "+games.length+" TITLES";
  render();
