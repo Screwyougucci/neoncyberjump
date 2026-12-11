@@ -10,7 +10,7 @@ header{position:sticky;top:0;z-index:5;background:#090a0cf2;backdrop-filter:blur
 .brand{font-weight:850;letter-spacing:.04em}.brand span{color:#8e99a6}.head-actions{display:flex;align-items:center;gap:10px}a{color:#dbe7f5}button,input{font:inherit}
 button{cursor:pointer}.back{color:#dbe7f5;text-decoration:none;font-size:12px}
 main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
-.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.15em;color:#89939e}.intro h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:8px 0}.intro p{color:var(--muted);margin:0;max-width:580px;line-height:1.6}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.15em;color:#89939e}.intro h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:8px 0}.intro p{color:var(--muted);margin:0;max-width:580px;line-height:1.6}.game-source{display:inline-block;margin-top:7px;color:#9fb3c9;font-size:10px;letter-spacing:.04em}
 .search{background:#111316;border:1px solid var(--line);border-radius:10px;color:white;padding:11px 13px;width:min(300px,100%);outline:none}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
 .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
@@ -34,20 +34,20 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 <div class="preview-warning">Preview build — this version is still being tested. For the working GC site, visit <a href="https://retro-web-proxy.vercel.app/">retro-web-proxy.vercel.app</a>.</div>
 <header><div class="brand">GC <span>/ ARCADE</span></div><div class="head-actions"><a class="back" href="../index.html#games">← Back to GC</a></div></header>
 <main>
-<div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Games are stored in this GC project and served from this site. Search the collection, then play in the built-in player.</p></div><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"></div>
+<div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Browse GC’s locally hosted games plus the complete 357-title Hypackel classic catalog. Hypackel-hosted games open in the player where allowed, with a separate-tab option when needed.</p></div><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"></div>
 <div class="layout"><section class="catalog" id="catalog" aria-label="Game catalog"></section>
-<aside class="player"><div class="player-head"><h2 id="game-title">Choose a game</h2><button id="fullscreen" type="button">Full screen ↗</button></div><iframe id="game-frame" title="Selected local game" src="about:blank" allow="fullscreen"></iframe>
+<aside class="player"><div class="player-head"><h2 id="game-title">Choose a game</h2><div style="display:flex;gap:7px"><button id="open-game" type="button" hidden>Open separately ↗</button><button id="fullscreen" type="button">Full screen ↗</button></div></div><iframe id="game-frame" title="Selected local game" src="about:blank" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"></iframe>
 <div class="pad-title"><strong>GC Touchpad</strong><small>Controls the selected local game</small></div>
 <div class="touchpad" id="touchpad" role="application" aria-label="Touchpad: drag to move, tap to click"><span class="pad-cursor" id="pad-cursor"></span></div>
 <div class="pad-actions"><button id="left-click" type="button">Left click</button><button id="right-click" type="button">Right click</button><button id="scroll-up" type="button">Scroll ↑</button><button id="scroll-down" type="button">Scroll ↓</button></div>
 <div class="key-row"><button class="key" data-key="ArrowLeft">←</button><button class="key" data-key="ArrowUp">↑</button><button class="key" data-key="ArrowDown">↓</button><button class="key" data-key="ArrowRight">→</button><button class="key" data-key=" ">Space</button></div>
-<p class="hint">Drag on the pad to move the pointer in the game. Tap or use Left click to click. Arrow and Space keys are sent to the selected game. This pad works with GC-hosted games; the separate web proxy uses its own page controls.</p>
+<p class="hint">Drag on the pad to move the pointer in the game. Tap or use Left click to click. Arrow and Space keys are sent to the selected game. The touchpad works with GC-hosted games. Hypackel games run on their authorized host, so browser cross-origin rules may prevent touchpad injection; use the game's own mouse/keyboard controls there.</p>
 </aside></div>
 </main>
 <script>
 (function(){
 "use strict";
-const games=[
+const localGames=[
 ["2048","2048","Number puzzle · swipe or arrows","🔢"],
 ["board-game","Tic-Tac-Toe","Strategy · play against the computer","❎"],
 ["breakout","Brick Burst","Arcade · break every brick","🧱"],
@@ -92,8 +92,18 @@ const games=[
 ["classic-pool", "Classic Pool", "Sports · line up your shots", "🎱"],
 ["hexgl-lite", "HexGL", "Racing · high-speed futuristic racing", "🏁"]
 ];
+let games=localGames.slice();
 const catalog=document.getElementById("catalog"),frame=document.getElementById("game-frame"),title=document.getElementById("game-title"),search=document.getElementById("search");
-let selected=null,lastPoint={x:.5,y:.5},lastTarget=null;
+const eyebrow=document.querySelector(".eyebrow");
+const openGameButton=document.getElementById("open-game");
+let selected=null,lastPoint={x:.5,y:.5},lastTarget=null,currentTarget="";
+function normalizeName(s){return s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+fetch("/games/hypackel-catalog.json").then(r=>{if(!r.ok)throw new Error("Catalog request failed: "+r.status);return r.json();}).then(entries=>{
+ const existing=new Set(games.map(g=>normalizeName(g[1])));
+ entries.forEach(g=>{if(existing.has(normalizeName(g.name)))return;games.push([g.id,g.name,g.requiresProxy?"Hypackel · may require a separate proxy":"Hypackel · browser game","🎮",g.url,"Hypackel",g.opensExternally,g.imageSrc,g.requiresProxy]);});
+ eyebrow.textContent="GC + HYPACKEL · "+games.length+" TITLES";
+ render();
+}).catch(err=>{console.error("Hypackel catalog failed to load",err);eyebrow.textContent="GC LOCAL LIBRARY · "+games.length+" TITLES";});
 function render(){
  const q=search.value.trim().toLowerCase();catalog.replaceChildren();
  games.filter(g=>g[1].toLowerCase().includes(q)||g[2].toLowerCase().includes(q)).forEach(g=>{
@@ -104,9 +114,10 @@ function render(){
   b.append(icon,name,desc);b.addEventListener("click",()=>load(g));catalog.append(b);
  });
 }
-function load(g){selected=g[0];title.textContent=g[1];frame.src="/games/"+g[0]+"/index.html";render();}
+function load(g){selected=g[0];title.textContent=g[1];currentTarget=g[4]||("/games/"+g[0]+"/index.html");openGameButton.hidden=false;frame.src=g[6]?"about:blank":currentTarget;render();}
 search.addEventListener("input",render);
 document.getElementById("fullscreen").addEventListener("click",()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
+openGameButton.addEventListener("click",()=>{if(currentTarget)window.open(currentTarget,"_blank","noopener,noreferrer");});
 function targetAt(x,y){try{const d=frame.contentDocument;if(!d)return null;const w=frame.contentWindow;const px=Math.max(0,Math.min(w.innerWidth-1,x*w.innerWidth));const py=Math.max(0,Math.min(w.innerHeight-1,y*w.innerHeight));return {d,w,px,py,target:d.elementFromPoint(px,py)||d.body};}catch(e){return null;}}
 function fire(type,x,y,button){
  const p=targetAt(x,y);if(!p)return false;const opts={bubbles:true,cancelable:true,view:p.w,clientX:p.px,clientY:p.py,button:button||0,buttons:type==="pointerup"||type==="mouseup"?0:1,pointerId:1,pointerType:"mouse",isPrimary:true};
@@ -133,7 +144,7 @@ document.getElementById("scroll-up").onclick=()=>scroll(-120);document.getElemen
 function key(k){try{const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d)return;const target=d.activeElement||d.body;const o={key:k,code:k===" "?"Space":k,bubbles:true,cancelable:true};target.dispatchEvent(new w.KeyboardEvent("keydown",o));target.dispatchEvent(new w.KeyboardEvent("keyup",o));w.focus();}catch(e){}}
 document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>key(b.dataset.key)));
 frame.addEventListener("load",()=>{try{frame.contentWindow.focus();}catch(e){}});
-load(games[0]);render();
+render();load(games[0]);
 })();
 </script>
 </body></html>
