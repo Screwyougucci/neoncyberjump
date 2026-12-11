@@ -120,7 +120,22 @@ grant execute on function public.gc_start_direct_chat(text) to authenticated;
 
 create or replace function public.gc_is_conversation_member(cid uuid)
 returns boolean language sql stable security definer set search_path = public
-as $$ select exists(select 1 from public.conversation_members where conversation_id=cid and user_id=auth.uid()) $$;
+as $ select exists(select 1 from public.conversation_members where conversation_id=cid and user_id=auth.uid()) $;
+
+create or replace function public.gc_can_send_message(cid uuid)
+returns boolean language sql stable security definer set search_path = public
+as $
+  select public.gc_is_conversation_member(cid)
+  and not exists (
+    select 1 from public.conversation_members other
+    join public.user_blocks b on
+      (b.blocker_id=auth.uid() and b.blocked_id=other.user_id) or
+      (b.blocker_id=other.user_id and b.blocked_id=auth.uid())
+    where other.conversation_id=cid and other.user_id<>auth.uid()
+  )
+$;
+revoke all on function public.gc_can_send_message(uuid) from public;
+grant execute on function public.gc_can_send_message(uuid) to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.forum_posts enable row level security;
@@ -160,14 +175,7 @@ drop policy if exists "Members read their messages" on public.messages;
 create policy "Members read their messages" on public.messages for select to authenticated using (public.gc_is_conversation_member(conversation_id));
 drop policy if exists "Members send messages" on public.messages;
 create policy "Members send messages" on public.messages for insert to authenticated with check (
-  sender_id=auth.uid() and public.gc_is_conversation_member(conversation_id)
-  and not exists (
-    select 1 from public.conversation_members other
-    join public.user_blocks b on
-      (b.blocker_id=auth.uid() and b.blocked_id=other.user_id) or
-      (b.blocker_id=other.user_id and b.blocked_id=auth.uid())
-    where other.conversation_id=messages.conversation_id and other.user_id<>auth.uid()
-  )
+  sender_id=auth.uid() and public.gc_can_send_message(conversation_id)
 );
 drop policy if exists "Users see blocks they created" on public.user_blocks;
 create policy "Users see blocks they created" on public.user_blocks for select to authenticated using (blocker_id=auth.uid());
