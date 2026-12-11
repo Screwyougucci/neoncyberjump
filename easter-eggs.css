@@ -1,0 +1,18 @@
+/* GC hidden easter eggs — intentionally isolated from the main app styles */
+#gc-egg-trigger{position:fixed;right:18px;bottom:18px;z-index:40;width:34px;height:34px;border:1px solid #ffffff22;border-radius:50%;background:#111c;color:#aaa;font:12px 'DM Mono',monospace;opacity:.32;cursor:pointer;transition:.2s}
+#gc-egg-trigger:hover{opacity:1;transform:rotate(12deg);border-color:#aaa;color:#fff}
+#gc-egg-overlay{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:20px;background:#030405d9;backdrop-filter:blur(12px)}
+#gc-egg-overlay.open{display:grid}
+.gc-egg-window{position:relative;width:min(560px,100%);max-height:min(78vh,720px);overflow:auto;border:1px solid #7778;border-radius:16px;background:linear-gradient(145deg,#17191c,#090a0c);box-shadow:0 25px 100px #000c;padding:28px;color:#eee}
+.gc-egg-kicker{font:10px 'DM Mono',monospace;letter-spacing:2px;color:#a9e5bc;text-transform:uppercase}
+.gc-egg-window h2{font-size:clamp(25px,5vw,38px);letter-spacing:-1.5px;margin:12px 0}
+.gc-egg-window p{color:#bbb;line-height:1.7;font-size:13px}
+.gc-egg-close{position:absolute;right:15px;top:13px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0b;color:#ddd;padding:7px 10px;cursor:pointer}
+.gc-egg-input{width:100%;margin-top:15px;padding:13px 14px;border:1px solid #ffffff28;border-radius:9px;background:#08090b;color:#fff;font:13px 'DM Mono',monospace;outline:none}
+.gc-egg-input:focus{border-color:#aaa}
+.gc-egg-result{min-height:54px;margin-top:12px;padding:13px;border:1px solid #ffffff18;border-radius:9px;background:#ffffff08;color:#ddd;font-size:12px;line-height:1.7}
+.gc-egg-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.gc-egg-tags span{border:1px solid #ffffff20;border-radius:20px;padding:6px 9px;color:#aaa;font:10px 'DM Mono',monospace}
+.gc-egg-flash{animation:gcEggFlash .7s ease}
+@keyframes gcEggFlash{0%,100%{filter:none}35%{filter:brightness(1.8) drop-shadow(0 0 16px #c5a56a)}}
+@media(prefers-reduced-motion:reduce){.gc-egg-flash{animation:none}#gc-egg-trigger{transition:none}}
