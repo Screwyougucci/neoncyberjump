@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const cfg=window.GC_SUPABASE_URL, key=window.GC_SUPABASE_ANON_KEY;
 const setup=$('setup-notice'),authView=$('auth-view'),communityView=$('community-view');
 if(!window.supabase||!cfg||!key||cfg.includes('PASTE_')||key.includes('PASTE_')){
- setup.hidden=false;$('auth-feedback').textContent='Account services are not connected yet.';return;
+ setup.hidden=false;authView.hidden=true;communityView.hidden=true;return;
 }
 const db=window.supabase.createClient(cfg,key);
 let user=null,authMode='login',activePanel='forum',activeConversation=null,poll=null;
