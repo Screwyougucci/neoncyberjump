@@ -11,7 +11,7 @@ header{position:sticky;top:0;z-index:5;background:#090a0cf2;backdrop-filter:blur
 button{cursor:pointer}.back{color:#dbe7f5;text-decoration:none;font-size:12px}
 main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 .intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.15em;color:#89939e}.intro h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:8px 0}.intro p{color:var(--muted);margin:0;max-width:580px;line-height:1.6}.game-source{display:inline-block;margin-top:7px;color:#9fb3c9;font-size:10px;letter-spacing:.04em}
-.search{background:#111316;border:1px solid var(--line);border-radius:10px;color:white;padding:11px 13px;width:min(300px,100%);outline:none}
+.search{background:#111316;border:1px solid var(--line);border-radius:10px;color:white;padding:11px 13px;width:min(300px,100%);outline:none}.catalog-controls{display:flex;align-items:center;gap:8px}.shuffle{white-space:nowrap;background:#20252b;border:1px solid #3a414a;border-radius:9px;color:#eef2f6;padding:11px 13px;font-weight:700;font-size:12px}.shuffle:hover,.shuffle:focus-visible{border-color:#8b98a7;background:#2b323a;outline:none}.shuffle:active{transform:translateY(1px)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
 .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .game-card{background:linear-gradient(145deg,#15181c,#101215);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;color:white;min-height:132px;transition:.16s}
@@ -34,7 +34,7 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 <div class="preview-warning">Preview build — this version is still being tested. For the working GC site, visit <a href="https://retro-web-proxy.vercel.app/">retro-web-proxy.vercel.app</a>.</div>
 <header><div class="brand">GC <span>/ ARCADE</span></div><div class="head-actions"><a class="back" href="../index.html#games">← Back to GC</a></div></header>
 <main>
-<div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Browse 43 GC-hosted games plus all 357 games from Hypackel’s classic library. Hypackel-hosted games open in the player where allowed; external destinations open separately.</p></div><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"></div>
+<div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Browse 43 GC-hosted games plus all 357 games from Hypackel’s classic library. Hypackel-hosted games open in the player where allowed; external destinations open separately.</p></div><div class="catalog-controls"><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"><button class="shuffle" id="shuffle-games" type="button" aria-label="Shuffle game catalog">🔀 Shuffle</button></div></div>
 <div class="layout"><section class="catalog" id="catalog" aria-label="Game catalog"></section>
 <aside class="player"><div class="player-head"><h2 id="game-title">Choose a game</h2><div style="display:flex;gap:7px"><button id="open-game" type="button" hidden>Open separately ↗</button><button id="fullscreen" type="button">Full screen ↗</button></div></div><iframe id="game-frame" title="Selected local game" src="about:blank" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"></iframe>
 <div class="pad-title"><strong>GC Touchpad</strong><small>Controls the selected local game</small></div>
@@ -93,6 +93,7 @@ const localGames=[
 ["hexgl-lite", "HexGL", "Racing · high-speed futuristic racing", "🏁"]
 ];
 let games=localGames.slice();
+function shuffleGames(){for(let i=games.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[games[i],games[j]]=[games[j],games[i]];}}
 const catalog=document.getElementById("catalog"),frame=document.getElementById("game-frame"),title=document.getElementById("game-title"),search=document.getElementById("search");
 const eyebrow=document.querySelector(".eyebrow");
 const openGameButton=document.getElementById("open-game");
@@ -100,10 +101,12 @@ let selected=null,lastPoint={x:.5,y:.5},lastTarget=null,currentTarget="";
 function normalizeName(s){return s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 fetch("/games/hypackel-catalog.json").then(r=>{if(!r.ok)throw new Error("Catalog request failed: "+r.status);return r.json();}).then(entries=>{
  const existing=new Set(games.map(g=>normalizeName(g[1])));
- entries.forEach(g=>{if(existing.has(normalizeName(g.name)))return;games.push([g.id,g.name,g.requiresProxy?"Hypackel · may require a separate proxy":"Hypackel · browser game","🎮",g.url,"Hypackel",g.opensExternally,g.imageSrc,g.requiresProxy]);});
+ const seenIds=new Set(games.map(g=>String(g[0])));
+ entries.forEach(g=>{const nameKey=normalizeName(g.name),idKey=String(g.id);if(existing.has(nameKey)||seenIds.has(idKey))return;existing.add(nameKey);seenIds.add(idKey);games.push([g.id,g.name,g.requiresProxy?"Hypackel · may require a separate proxy":"Hypackel · browser game","🎮",g.url,"Hypackel",g.opensExternally,g.imageSrc,g.requiresProxy]);});
+ shuffleGames();
  eyebrow.textContent="GC + HYPACKEL · "+games.length+" TITLES";
  render();
-}).catch(err=>{console.error("Hypackel catalog failed to load",err);eyebrow.textContent="GC LOCAL LIBRARY · "+games.length+" TITLES";});
+}).catch(err=>{console.error("Hypackel catalog failed to load",err);shuffleGames();eyebrow.textContent="GC LOCAL LIBRARY · "+games.length+" TITLES";render();});
 function render(){
  const q=search.value.trim().toLowerCase();catalog.replaceChildren();
  games.filter(g=>g[1].toLowerCase().includes(q)||g[2].toLowerCase().includes(q)).forEach(g=>{
@@ -116,6 +119,7 @@ function render(){
 }
 function load(g){selected=g[0];title.textContent=g[1];currentTarget=g[4]||("/games/"+g[0]+"/index.html");openGameButton.hidden=false;if(g[6]){frame.src="about:blank";const opened=window.open(currentTarget,"_blank","noopener,noreferrer");if(!opened)title.textContent=g[1]+" · use Open separately";}else{frame.src=currentTarget;}render();}
 search.addEventListener("input",render);
+document.getElementById("shuffle-games").addEventListener("click",()=>{shuffleGames();render();});
 document.getElementById("fullscreen").addEventListener("click",()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
 openGameButton.addEventListener("click",()=>{if(currentTarget)window.open(currentTarget,"_blank","noopener,noreferrer");});
 function targetAt(x,y){try{const d=frame.contentDocument;if(!d)return null;const w=frame.contentWindow;const px=Math.max(0,Math.min(w.innerWidth-1,x*w.innerWidth));const py=Math.max(0,Math.min(w.innerHeight-1,y*w.innerHeight));return {d,w,px,py,target:d.elementFromPoint(px,py)||d.body};}catch(e){return null;}}
@@ -144,7 +148,7 @@ document.getElementById("scroll-up").onclick=()=>scroll(-120);document.getElemen
 function key(k){try{const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d)return;const target=d.activeElement||d.body;const o={key:k,code:k===" "?"Space":k,bubbles:true,cancelable:true};target.dispatchEvent(new w.KeyboardEvent("keydown",o));target.dispatchEvent(new w.KeyboardEvent("keyup",o));w.focus();}catch(e){}}
 document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>key(b.dataset.key)));
 frame.addEventListener("load",()=>{try{frame.contentWindow.focus();}catch(e){}});
-render();load(games[0]);
+shuffleGames();render();load(games[0]);
 })();
 </script>
 </body></html>
