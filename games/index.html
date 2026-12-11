@@ -29,6 +29,7 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 @media(max-width:520px){header{padding:13px 15px}.intro{display:block}.search{margin-top:16px;width:100%}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card{min-height:120px;padding:13px}main{padding:20px 13px 36px}}
  .preview-warning{padding:9px 16px;background:#29231a;border-bottom:1px solid #6e5730;color:#f5dfb2;text-align:center;font-size:12px;line-height:1.5}.preview-warning a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
 </style>
+<link rel="stylesheet" href="/easter-eggs.css">
 </head>
 <body>
 <header><div class="brand">GC <span>/ ARCADE</span></div><div class="head-actions"><a class="back" href="../index.html#games">← Back to GC</a></div></header>
@@ -36,11 +37,6 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 <div class="intro"><div><div class="eyebrow">GC ARCADE · LOADING LIBRARY</div><h1>Pick a game. Stay here.</h1><p>Browse GC-hosted games, Hypackel’s classic library, and additional Hypackel Lite titles. Games remain hosted by their original provider and load inside GC where embedding is allowed.</p></div><div class="catalog-controls"><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"><button class="shuffle" id="shuffle-games" type="button" aria-label="Shuffle game catalog">🔀 Shuffle</button></div></div>
 <div class="layout"><section class="catalog" id="catalog" aria-label="Game catalog"></section>
 <aside class="player"><div class="player-head"><h2 id="game-title">Choose a game</h2><div style="display:flex;gap:7px"><button id="open-game" type="button" hidden>Open separately ↗</button><button id="fullscreen" type="button">Full screen ↗</button></div></div><iframe id="game-frame" title="Selected local game" src="about:blank" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"></iframe>
-<div class="pad-title"><strong>GC Touchpad</strong><small>Controls the selected local game</small></div>
-<div class="touchpad" id="touchpad" role="application" aria-label="Touchpad: drag to move, tap to click"><span class="pad-cursor" id="pad-cursor"></span></div>
-<div class="pad-actions"><button id="left-click" type="button">Left click</button><button id="right-click" type="button">Right click</button><button id="scroll-up" type="button">Scroll ↑</button><button id="scroll-down" type="button">Scroll ↓</button></div>
-<div class="key-row"><button class="key" data-key="ArrowLeft">←</button><button class="key" data-key="ArrowUp">↑</button><button class="key" data-key="ArrowDown">↓</button><button class="key" data-key="ArrowRight">→</button><button class="key" data-key=" ">Space</button></div>
-<p class="hint">Drag on the pad to move the pointer in the game. Tap or use Left click to click. Arrow and Space keys are sent to the selected game. The touchpad works with GC-hosted games. Hypackel games run on their authorized host, so browser cross-origin rules may prevent touchpad injection; use the game's own mouse/keyboard controls there.</p>
 </aside></div>
 </main>
 <script>
@@ -121,33 +117,10 @@ search.addEventListener("input",render);
 document.getElementById("shuffle-games").addEventListener("click",()=>{shuffleGames();render();});
 document.getElementById("fullscreen").addEventListener("click",()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
 openGameButton.addEventListener("click",()=>{if(currentTarget)window.open(currentTarget,"_blank","noopener,noreferrer");});
-function targetAt(x,y){try{const d=frame.contentDocument;if(!d)return null;const w=frame.contentWindow;const px=Math.max(0,Math.min(w.innerWidth-1,x*w.innerWidth));const py=Math.max(0,Math.min(w.innerHeight-1,y*w.innerHeight));return {d,w,px,py,target:d.elementFromPoint(px,py)||d.body};}catch(e){return null;}}
-function fire(type,x,y,button){
- const p=targetAt(x,y);if(!p)return false;const opts={bubbles:true,cancelable:true,view:p.w,clientX:p.px,clientY:p.py,button:button||0,buttons:type==="pointerup"||type==="mouseup"?0:1,pointerId:1,pointerType:"mouse",isPrimary:true};
- const el=p.target;
- if(type.indexOf("pointer")===0){
-  try{if(typeof p.w.PointerEvent==="function")el.dispatchEvent(new p.w.PointerEvent(type,opts));}catch(e){}
-  const mouseType=type.replace("pointer","mouse");try{el.dispatchEvent(new p.w.MouseEvent(mouseType,opts));}catch(e){}
- }else{
-  try{el.dispatchEvent(new p.w.MouseEvent(type,opts));}catch(e){}
- }
- lastTarget=el;return true;
-}
-const pad=document.getElementById("touchpad"),cursor=document.getElementById("pad-cursor");
-function movePad(e){const r=pad.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));const y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));const dx=x-lastPoint.x,dy=y-lastPoint.y;lastPoint={x,y};cursor.style.left=(x*100)+"%";cursor.style.top=(y*100)+"%";fire("pointermove",x,y,0);return {x,y,dx,dy};}
-let dragging=false;
-pad.addEventListener("pointerdown",e=>{dragging=true;pad.setPointerCapture(e.pointerId);const p=movePad(e);fire("pointerdown",p.x,p.y,0);});
-pad.addEventListener("pointermove",e=>{if(dragging)movePad(e);});
-function endPad(e){if(!dragging)return;const p=movePad(e);fire("pointerup",p.x,p.y,0);fire("click",p.x,p.y,0);dragging=false;}
-pad.addEventListener("pointerup",endPad);pad.addEventListener("pointercancel",()=>{dragging=false;});
-function clickAt(button){const p=targetAt(lastPoint.x,lastPoint.y);if(!p)return;const opts={bubbles:true,cancelable:true,view:p.w,clientX:p.px,clientY:p.py,button:button,buttons:0};p.target.dispatchEvent(new p.w.MouseEvent("mousedown",Object.assign({},opts,{buttons:button===0?1:2})));p.target.dispatchEvent(new p.w.MouseEvent("mouseup",opts));p.target.dispatchEvent(new p.w.MouseEvent(button===0?"click":"contextmenu",opts));}
-document.getElementById("left-click").onclick=()=>clickAt(0);document.getElementById("right-click").onclick=()=>clickAt(2);
-function scroll(n){const p=targetAt(lastPoint.x,lastPoint.y);if(p){const el=p.target;el.dispatchEvent(new p.w.WheelEvent("wheel",{bubbles:true,deltaY:n,deltaMode:0}));}}
-document.getElementById("scroll-up").onclick=()=>scroll(-120);document.getElementById("scroll-down").onclick=()=>scroll(120);
-function key(k){try{const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d)return;const target=d.activeElement||d.body;const o={key:k,code:k===" "?"Space":k,bubbles:true,cancelable:true};target.dispatchEvent(new w.KeyboardEvent("keydown",o));target.dispatchEvent(new w.KeyboardEvent("keyup",o));w.focus();}catch(e){}}
-document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>key(b.dataset.key)));
+
 frame.addEventListener("load",()=>{try{frame.contentWindow.focus();}catch(e){}});
 shuffleGames();render();
 })();
 </script>
+<script src="/easter-eggs.js" defer></script>
 </body></html>
