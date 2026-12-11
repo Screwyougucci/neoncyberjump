@@ -4,9 +4,9 @@
 <main class="wrap">
 <section id="setup-notice" class="notice" hidden><b>Community setup is not finished yet.</b><p>Connect GC to its Supabase project and add the project URL and public anon key to <code>supabase-config.js</code>. Do not put a service-role key in this website.</p></section>
 <section id="auth-view" class="auth-card">
-<div class="kicker">GC COMMUNITY</div><h1>Find your people.</h1><p class="muted">Create an account to join the forum and start private conversations.</p>
+<div class="kicker">GC COMMUNITY</div><h1>Find your people.</h1><p class="muted">Create an account with just a username and password.</p>
 <div class="tabs"><button class="tab active" data-auth-tab="login">Log in</button><button class="tab" data-auth-tab="signup">Create account</button></div>
-<form id="auth-form"><label id="username-label" hidden>Username<input id="auth-username" minlength="3" maxlength="20" autocomplete="username" placeholder="3–20 letters, numbers, underscores"></label><label>Email<input id="auth-email" type="email" autocomplete="email" required maxlength="254"></label><label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="10" required maxlength="128"></label><p class="hint">Use a unique password. GC will never ask you to share it in a chat.</p><button class="primary" id="auth-submit">Log in</button><p class="feedback" id="auth-feedback" role="status"></p></form>
+<form id="auth-form"><label>Username<input id="auth-username" minlength="3" maxlength="20" autocomplete="username" placeholder="3–20 letters, numbers, underscores" required></label><label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="10" required maxlength="128"></label><p class="hint">Use a unique password. GC will never ask you to share it in a chat.</p><button class="primary" id="auth-submit">Log in</button><p class="feedback" id="auth-feedback" role="status"></p></form>
 </section>
 <section id="community-view" hidden>
 <div class="welcome"><div><div class="kicker">GC COMMUNITY</div><h1>Community hub.</h1><p class="muted">Talk in public threads or take a conversation private.</p></div><button id="logout" class="quiet">Log out</button></div>
