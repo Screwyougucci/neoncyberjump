@@ -4,3 +4,8 @@
 .preview-warning{position:relative;z-index:10;padding:10px 18px;background:#29231a;border-bottom:1px solid #6e5730;color:#f5dfb2;text-align:center;font-size:12px;line-height:1.5}.preview-warning strong{margin-right:6px}.preview-warning a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
 
 .nav-item{text-decoration:none}.feature-card{display:block;text-decoration:none;color:inherit}
+
+/* Small loading-screen Easter egg hints */
+.games-loading-wrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.games-loading-hints{min-height:16px;color:#a7a7a7;font:10px 'DM Mono',monospace;letter-spacing:.02em;padding:2px 1px}
+.games-loading-hints::before{content:'✦ ';color:#c5a56a}
