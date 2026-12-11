@@ -125,15 +125,15 @@ def main():
         hub.write_text(html, encoding="utf-8")
     elif not all(f'"{slug}"' in html for slug, *_ in added):
         raise RuntimeError("Expected game catalogue insertion point not found")
-    readme = ["# GC local game library", "", "## 43 locally hosted titles", "",
-        "The arcade includes 24 original self-contained games and 19 additional browser games imported from public GitHub projects. Gameplay files are served from this repository; GC does not embed upstream game pages.", "", "## Additional imports", ""]
+    readme = ["# GC local game library", "", "## GC local games plus Hypackel catalog", "",
+        "GC hosts 43 local games and integrates the complete 357-title Hypackel classic catalogue via games/hypackel-catalog.json. Hypackel-hosted titles launch from the authorized upstream host; 19 additional independent open-source titles are locally hosted.", "", "## Additional imports", ""]
     for slug, name, desc, icon, licence, url in added:
         readme.append(f"- {name} ({slug}) — {licence} — {url.removesuffix('.git')}")
     readme += ["", "## Existing original games", "",
         "The original 24 titles are from bytenimble/free-html5-games under MIT. Their licence is retained in vendor/HTML5-Games-Studio-LICENSE.txt.", "",
         "## Licensing and hosting", "",
         "Each imported folder contains SOURCE.md with its upstream URL and pinned commit, plus the original licence/copyright file. GPL and AGPL source files and notices are retained. Optional analytics and remote decorative assets are removed where practical; gameplay assets are served locally.", "",
-        "Hypackel titles are not copied wholesale because its main upstream repository expressly prohibits unauthorized duplication. Individual titles may be added only with permission or a separately verified compatible licence."]
+        "Hypackel permission was confirmed by the user. The complete 357-entry classic catalogue is integrated through games/hypackel-catalog.json and launches from Hypackel’s authorized hosted origin; the full upstream asset repository is not duplicated into Vercel because it is multi-gigabyte. The 19 independent open-source games above remain locally hosted by GC."]
     (root / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
