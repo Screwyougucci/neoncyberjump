@@ -147,7 +147,7 @@ document.getElementById("scroll-up").onclick=()=>scroll(-120);document.getElemen
 function key(k){try{const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d)return;const target=d.activeElement||d.body;const o={key:k,code:k===" "?"Space":k,bubbles:true,cancelable:true};target.dispatchEvent(new w.KeyboardEvent("keydown",o));target.dispatchEvent(new w.KeyboardEvent("keyup",o));w.focus();}catch(e){}}
 document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>key(b.dataset.key)));
 frame.addEventListener("load",()=>{try{frame.contentWindow.focus();}catch(e){}});
-shuffleGames();render();load(games[0]);
+shuffleGames();render();
 })();
 </script>
 </body></html>
