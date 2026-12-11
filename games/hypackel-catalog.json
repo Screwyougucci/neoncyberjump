@@ -198,6 +198,24 @@
     "opensExternally": false
   },
   {
+    "id": "hypackel-23",
+    "name": "HexGL (Hypackel)",
+    "url": "https://hypackel.github.io/fork/0/g/HexGL/",
+    "imageSrc": "https://hypackel.github.io/fork/0/g/HexGL/game/icon_256.png",
+    "requiresProxy": false,
+    "source": "Hypackel",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-24",
+    "name": "Hextris (Hypackel)",
+    "url": "https://hypackel.github.io/fork/0/g/Hextris/",
+    "imageSrc": "https://hypackel.github.io/fork/0/g/Hextris/game/images/icons/transparent-192.png",
+    "requiresProxy": false,
+    "source": "Hypackel",
+    "opensExternally": false
+  },
+  {
     "id": "hypackel-25",
     "name": "Tetris",
     "url": "https://hypackel.github.io/fork/0/g/tetris/",
@@ -391,6 +409,15 @@
     "name": "Couch 2048 (Physics)",
     "url": "https://hypackel.github.io/fork/0/g/couch2048/",
     "imageSrc": "https://hypackel.github.io/fork/0/g/couch2048/game/splash.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-47",
+    "name": "2048 (Hypackel)",
+    "url": "https://hypackel.github.io/fork/game/?2048",
+    "imageSrc": "https://hypackel.github.io/fork/0/g/2048/2048.png",
     "requiresProxy": false,
     "source": "Hypackel",
     "opensExternally": false
@@ -2524,6 +2551,15 @@
     "name": "Ninja vs Evil Corp",
     "url": "https://hypackel.github.io/projects/ninjavsevilcorp/index.html",
     "imageSrc": "https://hypackel.github.io/projects/ninjavsevilcorp/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-285",
+    "name": "NS-Shaft (Hypackel)",
+    "url": "https://hypackel.github.io/projects/ns-shaft/index.html",
+    "imageSrc": "https://hypackel.github.io/projects/ns-shaft/favicon.png",
     "requiresProxy": false,
     "source": "Hypackel",
     "opensExternally": false
