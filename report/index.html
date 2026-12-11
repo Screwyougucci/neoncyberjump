@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b"><title>Report a Problem — GC</title>
+<link rel="stylesheet" href="/community/community.css">
+<style>
+.report-card{max-width:720px;margin:24px auto;padding:28px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#171a1d,#0e1012)}
+.report-card h1{font-size:32px;letter-spacing:-1.4px;margin:8px 0}
+.report-card form{margin-top:22px}
+.report-card .primary{margin-top:8px}
+.report-note{padding:12px 14px;border:1px solid #343b40;border-radius:9px;background:#0b0d0f;color:#aeb7bd;font-size:11px;line-height:1.7}
+.report-links{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">G<span>C</span><i>.</i></a><nav><a href="/">← Back to GC</a><a href="/community/">Community</a><span id="report-account">Checking sign-in…</span></nav></header>
+<main class="wrap">
+<section class="report-card">
+<div class="kicker">GC SUPPORT</div>
+<h1>Report a problem.</h1>
+<p class="muted">Found something broken? Tell us what happened so we can investigate it.</p>
+<div id="report-login" class="notice" hidden><b>Sign in to send a report.</b><p>Problem reports are attached to your GC account so we can follow up if needed. <a href="/community/">Go to GC Community to log in.</a></p></div>
+<form id="problem-form" hidden>
+<label>What is the problem about?
+<select id="problem-category" required>
+<option value="bug">Something is broken / bug</option>
+<option value="game">A game will not load or play</option>
+<option value="browser">GC Browser / proxy</option>
+<option value="community">Forum or private chats</option>
+<option value="account">Sign-in or account</option>
+<option value="other">Something else</option>
+</select></label>
+<label>Short title
+<input id="problem-title" minlength="4" maxlength="120" required placeholder="Example: A game stays on a black screen"></label>
+<label>What happened?
+<textarea id="problem-details" minlength="10" maxlength="4000" rows="7" required placeholder="Tell us what you clicked, what you expected, and what happened instead. Please do not include passwords or private information."></textarea></label>
+<label>Page where it happened
+<input id="problem-page" maxlength="500" placeholder="Automatically filled from this page; change if needed"></label>
+<div class="report-note">Your browser type and page address will be included to help troubleshoot. Never include passwords, private messages, home addresses, or other sensitive information in a report.</div>
+<button class="primary" id="problem-submit">Send problem report</button>
+<p id="problem-feedback" class="feedback" role="status" aria-live="polite"></p>
+</form>
+<div class="report-links"><a href="/community/">GC Community</a><a href="/games/">GC Arcade</a><a href="/">GC Home</a></div>
+</section>
+</main>
+<script src="/supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/report/report.js"></script>
+</body></html>
