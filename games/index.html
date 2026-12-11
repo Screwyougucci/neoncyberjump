@@ -34,7 +34,7 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 <div class="preview-warning">Preview build — this version is still being tested. For the working GC site, visit <a href="https://retro-web-proxy.vercel.app/">retro-web-proxy.vercel.app</a>.</div>
 <header><div class="brand">GC <span>/ ARCADE</span></div><div class="head-actions"><a class="back" href="../index.html#games">← Back to GC</a></div></header>
 <main>
-<div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Browse GC’s locally hosted games plus the complete 357-title Hypackel classic catalog. Hypackel-hosted games open in the player where allowed, with a separate-tab option when needed.</p></div><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"></div>
+<div class="intro"><div><div class="eyebrow">LOCAL GAME LIBRARY · 24 TITLES</div><h1>Pick a game. Stay here.</h1><p>Browse 43 GC-hosted games plus all 357 games from Hypackel’s classic library. Hypackel-hosted games open in the player where allowed; external destinations open separately.</p></div><input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games"></div>
 <div class="layout"><section class="catalog" id="catalog" aria-label="Game catalog"></section>
 <aside class="player"><div class="player-head"><h2 id="game-title">Choose a game</h2><div style="display:flex;gap:7px"><button id="open-game" type="button" hidden>Open separately ↗</button><button id="fullscreen" type="button">Full screen ↗</button></div></div><iframe id="game-frame" title="Selected local game" src="about:blank" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"></iframe>
 <div class="pad-title"><strong>GC Touchpad</strong><small>Controls the selected local game</small></div>
@@ -114,7 +114,7 @@ function render(){
   b.append(icon,name,desc);b.addEventListener("click",()=>load(g));catalog.append(b);
  });
 }
-function load(g){selected=g[0];title.textContent=g[1];currentTarget=g[4]||("/games/"+g[0]+"/index.html");openGameButton.hidden=false;frame.src=g[6]?"about:blank":currentTarget;render();}
+function load(g){selected=g[0];title.textContent=g[1];currentTarget=g[4]||("/games/"+g[0]+"/index.html");openGameButton.hidden=false;if(g[6]){frame.src="about:blank";const opened=window.open(currentTarget,"_blank","noopener,noreferrer");if(!opened)title.textContent=g[1]+" · use Open separately";}else{frame.src=currentTarget;}render();}
 search.addEventListener("input",render);
 document.getElementById("fullscreen").addEventListener("click",()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
 openGameButton.addEventListener("click",()=>{if(currentTarget)window.open(currentTarget,"_blank","noopener,noreferrer");});
