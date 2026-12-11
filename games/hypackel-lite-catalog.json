@@ -1,0 +1,749 @@
+[
+  {
+    "id": "hypackel-lite-1",
+    "name": "Fireboy and Watergirl. Forest Temple",
+    "url": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/forest.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/1.avif",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-2",
+    "name": "Fireboy and Watergirl. Light Temple",
+    "url": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/light.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/2.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-3",
+    "name": "Fireboy and Watergirl. Crystal Temple",
+    "url": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/crystal.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/4.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-4",
+    "name": "Fireboy and Watergirl. Elements",
+    "url": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/elements.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/fireboyandwater.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-5",
+    "name": "Fireboy and Watergirl. Ice Temple",
+    "url": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/ice.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/3.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-6",
+    "name": "Fireboy and Watergirl. Fairy Temple",
+    "url": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/fairy.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/fireboyandwater/6.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-7",
+    "name": "Space Waves",
+    "url": "https://hypackelcloudflare.pages.dev/files/spacewaves/index.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/spacewaves/splash.avif",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-8",
+    "name": "Territorial.io",
+    "url": "https://hypackelcloudflare.pages.dev/files/territorialio/build/index.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/territorialio/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-9",
+    "name": "GunSpin",
+    "url": "https://hypackelcloudflare.pages.dev/files/gunspinupdate/index.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/gunspinupdate/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-10",
+    "name": "WorldGuessr",
+    "url": "https://hypackelcloudflare.pages.dev/files/worldgussr/index.html",
+    "imageSrc": "https://hypackelcloudflare.pages.dev/files/worldgussr/street1.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-11",
+    "name": "Riddle School 1",
+    "url": "https://hypackellite1.github.io/files/load/riddleschool/riddleschool1/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/riddleschool/IMG_5260.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-12",
+    "name": "Riddle School 2",
+    "url": "https://hypackellite1.github.io/files/load/riddleschool/riddleschool2/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/riddleschool/IMG_5261.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-13",
+    "name": "Riddle School 3",
+    "url": "https://hypackellite1.github.io/files/load/riddleschool/riddleschool3/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/riddleschool/IMG_5262.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-14",
+    "name": "Riddle School 4",
+    "url": "https://hypackellite1.github.io/files/load/riddleschool/riddleschool4/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/riddleschool/IMG_5263.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-15",
+    "name": "Riddle School 5",
+    "url": "https://hypackellite1.github.io/files/load/riddleschool/riddleschool5/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/riddleschool/IMG_5264.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-16",
+    "name": "Riddle Transfer",
+    "url": "https://hypackellite1.github.io/files/load/riddleschool/riddletransfer/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/riddleschool/IMG_5265.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-17",
+    "name": "Riddle Transfer 2",
+    "url": "https://hypackellite1.github.io/files/load/riddleschool/riddletransfer2/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/riddleschool/IMG_5266.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-18",
+    "name": "A Dance of Fire and Ice",
+    "url": "https://hypackellite1.github.io/files/adofai/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/adofai/adofai.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-19",
+    "name": "Boxing Random",
+    "url": "https://hypackellite1.github.io/files/load/boxing-random/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/boxing-random/512x512.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-20",
+    "name": "Soccer Random",
+    "url": "https://hypackellite1.github.io/files/load/soccerrandom/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/soccerrandom/unnamed.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-21",
+    "name": "Bad Ice Cream",
+    "url": "https://hypackellite1.github.io/files/load/bad-ice-cream/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/bad-ice-cream/bad-ice-cream.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-22",
+    "name": "Bad Ice Cream 2",
+    "url": "https://hypackellite1.github.io/files/load/bad-ice-cream-2/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/bad-ice-cream-2/bad-ice-cream-2.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-23",
+    "name": "Bad Ice Cream 3",
+    "url": "https://hypackellite1.github.io/files/load/bad-ice-cream-3/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/bad-ice-cream-3/bad-ice-cream-3.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-24",
+    "name": "Melon Playground",
+    "url": "https://hypackellite1.github.io/files/load/melonplayground/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/melonplayground/IMG_5304.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-25",
+    "name": "Angry Sharks",
+    "url": "https://hypackellite1.github.io/files/load/angry-sharks/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/angry-sharks/assets/favicon/icon-512x512.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-26",
+    "name": "Noob Steve Parkour",
+    "url": "https://hypackellite1.github.io/files/load/noob-steve-parkour/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/noob-steve-parkour/512x512.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-27",
+    "name": "Soccer Skills",
+    "url": "https://hypackellite1.github.io/files/load/soccerskills/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/soccerskills/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-28",
+    "name": "LOL Beans",
+    "url": "https://hypackellite1.github.io/files/load/lolbeans/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/lolbeans/IMG_5301.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-29",
+    "name": "Learn To Fly 2",
+    "url": "https://hypackellite1.github.io/files/load/learntofly 2/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/learntofly 2/IMG_5305.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-30",
+    "name": "Learn To Fly 3",
+    "url": "https://hypackellite1.github.io/files/load/learntofly3/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/learntofly3/IMG_5306.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-31",
+    "name": "Ducklife",
+    "url": "https://hypackellite1.github.io/files/load/ducklife/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/ducklife/IMG_5307.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-32",
+    "name": "Ducklife 2",
+    "url": "https://hypackellite1.github.io/files/load/ducklife2/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/ducklife2/IMG_5308.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-33",
+    "name": "Ducklife 3",
+    "url": "https://hypackellite1.github.io/files/load/ducklife3/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/ducklife3/IMG_5309.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-34",
+    "name": "Ducklife 4",
+    "url": "https://hypackellite1.github.io/files/load/ducklife4/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/ducklife4/IMG_5310.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-35",
+    "name": "Red Ball 4",
+    "url": "https://hypackellite1.github.io/files/load/redball/1.html",
+    "imageSrc": "https://hypackellite1.github.io/files/load/redball/IMG_5315.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-36",
+    "name": "Red Ball 4 Vol 2",
+    "url": "https://hypackellite1.github.io/files/load/redball/2.html",
+    "imageSrc": "https://hypackellite1.github.io/files/load/redball/IMG_5316.webp",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-37",
+    "name": "Red Ball 4 Vol 3",
+    "url": "https://hypackellite1.github.io/files/load/redball/3.html",
+    "imageSrc": "https://hypackellite1.github.io/files/load/redball/IMG_5317.webp",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-38",
+    "name": "Eaglercraft",
+    "url": "https://hypackellite1.github.io/files/load/eaglercraft/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/eaglercraft/buddyholly.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-39",
+    "name": "Precision Client",
+    "url": "https://hypackellite1.github.io/files/load/precisionclient/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/precisionclient/logo.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-40",
+    "name": "Gun Mayhem",
+    "url": "https://hypackellite1.github.io/files/load/guymayhem/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/guymayhem/icon.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-41",
+    "name": "Gun Mayhem 2",
+    "url": "https://hypackellite1.github.io/files/load/gunmayhem2/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/gunmayhem2/gh2.webp",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-42",
+    "name": "Gun Mayhem Redux",
+    "url": "https://hypackellite1.github.io/files/load/gunmayhemredux/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/gunmayhemredux/gunmayhemredux.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-43",
+    "name": "Madness Accelerant",
+    "url": "https://hypackellite1.github.io/files/load/ma/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/ma/IMG_5320.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-44",
+    "name": "A Small World Cup",
+    "url": "https://hypackellite1.github.io/files/load/asmallworldcup/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/asmallworldcup/icon-256.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-45",
+    "name": "Burger And Frights",
+    "url": "https://hypackellite1.github.io/files/load/burger-and-frights/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/burger-and-frights/baf.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-46",
+    "name": "Papas Burgeria",
+    "url": "https://hypackellite1.github.io/files/load/papasburgeria/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/papasburgeria/splash.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-47",
+    "name": "Papas Pizzaria",
+    "url": "https://hypackellite1.github.io/files/load/papaspizzaria/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/papaspizzaria/papaspizzaria.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-48",
+    "name": "FNAW",
+    "url": "https://hypackellite1.github.io/files/load/fnaw/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/fnaw/five-nights-at-winston-s.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-49",
+    "name": "Block Blast",
+    "url": "https://hypackellite1.github.io/files/load/blockblast/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/blockblast/s.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-50",
+    "name": "8 Ball",
+    "url": "https://hypackellite1.github.io/files/load/8ball/game.html",
+    "imageSrc": "https://hypackellite1.github.io/files/load/8ball/iconnew.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-51",
+    "name": "Age Of War",
+    "url": "https://hypackellite1.github.io/files/load/age-of-war/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/age-of-war/icon.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-52",
+    "name": "Amazing Rope Police",
+    "url": "https://hypackellite1.github.io/files/load/amazing-rope-police/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/amazing-rope-police/splash.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-53",
+    "name": "Astray",
+    "url": "https://hypackellite1.github.io/files/load/astray/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/astray/astray.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-54",
+    "name": "Bloxorz",
+    "url": "https://hypackellite1.github.io/files/load/bloxorz/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/bloxorz/bloxorz.webp",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-55",
+    "name": "Bounce Back",
+    "url": "https://hypackellite1.github.io/files/load/bounceback/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/bounceback/screenshot.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-56",
+    "name": "Blocky Snakes",
+    "url": "https://hypackellite1.github.io/files/load/blocky-snakes/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/blocky-snakes/icon.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-57",
+    "name": "Stick Merge",
+    "url": "https://hypackellite1.github.io/files/load/stick-merge/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/stick-merge/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-58",
+    "name": "Retro Bowl College",
+    "url": "https://hypackellite1.github.io/files/load/rbcollege/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/rbcollege/unnamed.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-59",
+    "name": "Deepest Sword",
+    "url": "https://hypackellite1.github.io/files/load/deepest-sword/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/deepest-sword/deepestsword.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-60",
+    "name": "3D Noob Destroyer",
+    "url": "https://hypackellite1.github.io/files/load/3dnoobdestroyer/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/3dnoobdestroyer/3d-noob-destroyer.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-61",
+    "name": "Pokemon Ruby",
+    "url": "https://hypackellite1.github.io/files/load/pokemongames/pokemonruby/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/pokemongames/pokemonruby/pokemon ruby.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-62",
+    "name": "Quake",
+    "url": "https://hypackellite1.github.io/files/load/quake/",
+    "imageSrc": "https://hypackellite1.github.io/files/load/quake/splash.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-63",
+    "name": "COD Zombies",
+    "url": "https://hypackellite1.github.io/files/nzp-gay/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/nzp-gay/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-64",
+    "name": "Lofi Room",
+    "url": "https://hypackellite1.github.io/files/lofi-room/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/lofi-room/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-65",
+    "name": "Keylimba",
+    "url": "https://hypackellite1.github.io/files/keylimba/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/keylimba/splash.webp",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-66",
+    "name": "Highway Traffic",
+    "url": "https://hypackellite1.github.io/files/highway-traffic/file/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/highway-traffic/splash.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-67",
+    "name": "Pokemon - Fire Red",
+    "url": "https://hypackellite1.github.io/files/pokemon-firered/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/pokemon-firered/splash.webp",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-68",
+    "name": "Snow Rider 3D",
+    "url": "https://hypackellite1.github.io/files/snowrider-3d/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/snowrider-3d/splash.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-69",
+    "name": "Funny Shooter 2",
+    "url": "https://hypackellite1.github.io/files/funnyshooter2/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/funnyshooter2/funnyshooter2.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-70",
+    "name": "Super Star Car",
+    "url": "https://hypackellite1.github.io/files/super-star-car/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/super-star-car/splash.avif",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-71",
+    "name": "Off Brand Fortnite",
+    "url": "https://hypackellite1.github.io/files/offBrandFortnite/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/offBrandFortnite/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-72",
+    "name": "Racing Limits",
+    "url": "https://hypackellite1.github.io/files/racing-limits/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/racing-limits/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-73",
+    "name": "Tag",
+    "url": "https://hypackellite1.github.io/files/tag/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/tag/splash.avif",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-74",
+    "name": "Adcap",
+    "url": "https://hypackellite1.github.io/files/adcap/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/adcap/splash.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-75",
+    "name": "PolyTrack",
+    "url": "https://hypackellite1.github.io/files/polytrack/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/polytrack/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-76",
+    "name": "Ragdoll Archers",
+    "url": "https://hypackellite1.github.io/files/ragdoll-archers/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/ragdoll-archers/logo.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-77",
+    "name": "Couch 2048",
+    "url": "https://hypackellite1.github.io/files/couch2048/game/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/couch2048/game/splash.jpg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-78",
+    "name": "Slow Roads.io",
+    "url": "https://hypackellite1.github.io/files/slow-roads/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/slow-roads/splash.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-79",
+    "name": "Basket Random",
+    "url": "https://hypackellite1.github.io/files/basketrandom/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/basketrandom/splash.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-80",
+    "name": "2048",
+    "url": "https://hypackellite1.github.io/files/2048/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/2048/2048.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-81",
+    "name": "Rocket League Unity",
+    "url": "https://hypackellite1.github.io/files/rocket-league/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/rocket-league/splash.jpeg",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-82",
+    "name": "Hyper Cars",
+    "url": "https://hypackellite1.github.io/files/hypercars/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/hypercars/splash.png",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  },
+  {
+    "id": "hypackel-lite-83",
+    "name": "Skibidi Toilet",
+    "url": "https://hypackellite1.github.io/files/skidibi/index.html",
+    "imageSrc": "https://hypackellite1.github.io/files/skidibi/splash.avif",
+    "requiresProxy": false,
+    "source": "Hypackel Lite",
+    "opensExternally": false
+  }
+]
