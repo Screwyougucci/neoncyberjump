@@ -18,13 +18,9 @@ main{max-width:1500px;margin:auto;padding:28px clamp(16px,4vw,42px) 48px}
 .game-card:hover,.game-card[aria-pressed=true]{border-color:#8b98a7;transform:translateY(-2px);background:#1a1e23}
 .game-icon{font-size:25px;margin-bottom:12px}.game-card strong{display:block;font-size:14px}.game-card small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
 .player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:sticky;top:86px}
-.player-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.player-head h2{font-size:14px;margin:0}.player-head button,.pad-actions button,.key{border:1px solid #3a414a;background:#20252b;color:#eef2f6;border-radius:7px;padding:8px 10px}
+.player-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.player-head h2{font-size:14px;margin:0}.player-head button{border:1px solid #3a414a;background:#20252b;color:#eef2f6;border-radius:7px;padding:8px 10px}
 #game-frame{width:100%;height:480px;min-height:420px;border:1px solid #313840;border-radius:9px;background:#090a0c}
-.pad-title{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px}.pad-title strong{font-size:12px}.pad-title small{color:var(--muted);font-size:10px}
-.touchpad{height:132px;border:1px solid #3a414a;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#303741,#171b20 70%);position:relative;overflow:hidden;touch-action:none;user-select:none}
-.touchpad:after{content:"";position:absolute;inset:12px;border:1px dashed #ffffff20;border-radius:8px;pointer-events:none}
-.pad-cursor{position:absolute;width:18px;height:18px;border:2px solid #f3f5f7;border-radius:50%;background:#ffffff20;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 18px #fff5}
-.pad-actions{display:flex;gap:8px;margin-top:8px}.pad-actions button{flex:1;font-size:11px}.key-row{display:flex;justify-content:center;gap:6px;margin-top:8px}.key{min-width:38px;padding:8px 10px;font-size:11px}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 2px 2px}
+
 @media(max-width:1150px){.layout{grid-template-columns:minmax(0,1fr)}.player{position:static;order:-1;scroll-margin-top:14px}.catalog{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}#game-frame{height:min(62vh,600px);min-height:360px}}
 @media(max-width:520px){header{padding:13px 15px}.intro{display:block}.search{margin-top:16px;width:100%}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card{min-height:120px;padding:13px}main{padding:20px 13px 36px}}
  .preview-warning{padding:9px 16px;background:#29231a;border-bottom:1px solid #6e5730;color:#f5dfb2;text-align:center;font-size:12px;line-height:1.5}.preview-warning a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
@@ -92,7 +88,7 @@ function shuffleGames(){for(let i=games.length-1;i>0;i--){const j=Math.floor(Mat
 const catalog=document.getElementById("catalog"),frame=document.getElementById("game-frame"),title=document.getElementById("game-title"),search=document.getElementById("search");
 const eyebrow=document.querySelector(".eyebrow");
 const openGameButton=document.getElementById("open-game");
-let selected=null,lastPoint={x:.5,y:.5},lastTarget=null,currentTarget="";
+let selected=null,currentTarget="";
 function normalizeName(s){return s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 Promise.all([fetch("/games/hypackel-catalog.json"),fetch("/games/hypackel-lite-catalog.json")]).then(async responses=>{const [classicResponse,liteResponse]=responses;if(!classicResponse.ok)throw new Error("Classic catalog request failed: "+classicResponse.status);if(!liteResponse.ok)throw new Error("Hypackel Lite catalog request failed: "+liteResponse.status);const [classicEntries,liteEntries]=await Promise.all([classicResponse.json(),liteResponse.json()]);return classicEntries.concat(liteEntries);}).then(entries=>{
  const existing=new Set(games.map(g=>normalizeName(g[1])));
