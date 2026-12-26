@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFor": "GC Games",
   "sourceRepository": "hypackellite/hypackellite.github.io",
-  "count": 127,
+  "count": 128,
   "games": [
     {
       "id": 1,
@@ -136,7 +136,7 @@
       "tags": [],
       "path": "/files/load/slope2/",
       "thumbnail": "/files/load/slope2/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 14,
@@ -144,7 +144,7 @@
       "tags": [],
       "path": "/files/load/amongus/",
       "thumbnail": "/files/load/amongus/IMG_5257.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 15,
@@ -152,7 +152,7 @@
       "tags": [],
       "path": "/files/load/DogeMiner/",
       "thumbnail": "/files/load/DogeMiner/img/dogeminer_300x300.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 16,
@@ -160,7 +160,7 @@
       "tags": [],
       "path": "/files/load/riddleschool/riddleschool1/",
       "thumbnail": "/files/load/riddleschool/IMG_5260.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 17,
@@ -168,7 +168,7 @@
       "tags": [],
       "path": "/files/load/riddleschool/riddleschool2/",
       "thumbnail": "/files/load/riddleschool/IMG_5261.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 18,
@@ -176,7 +176,7 @@
       "tags": [],
       "path": "/files/load/riddleschool/riddleschool3/",
       "thumbnail": "/files/load/riddleschool/IMG_5262.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 19,
@@ -184,7 +184,7 @@
       "tags": [],
       "path": "/files/load/riddleschool/riddleschool4/",
       "thumbnail": "/files/load/riddleschool/IMG_5263.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 20,
@@ -192,7 +192,7 @@
       "tags": [],
       "path": "/files/load/riddleschool/riddleschool5/",
       "thumbnail": "/files/load/riddleschool/IMG_5264.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 21,
@@ -200,7 +200,7 @@
       "tags": [],
       "path": "/files/load/riddleschool/riddletransfer/",
       "thumbnail": "/files/load/riddleschool/IMG_5265.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 22,
@@ -208,7 +208,7 @@
       "tags": [],
       "path": "/files/load/riddleschool/riddletransfer2/",
       "thumbnail": "/files/load/riddleschool/IMG_5266.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 23,
@@ -216,7 +216,7 @@
       "tags": [],
       "path": "/files/load/bitlife/",
       "thumbnail": "/files/load/bitlife/logo.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 24,
@@ -224,7 +224,7 @@
       "tags": [],
       "path": "/files/adofai/index.html",
       "thumbnail": "/files/adofai/adofai.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 25,
@@ -232,7 +232,7 @@
       "tags": [],
       "path": "/files/load/basketball-stars/",
       "thumbnail": "/files/load/basketball-stars/assets/images/basketball-stars.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 26,
@@ -240,7 +240,7 @@
       "tags": [],
       "path": "/files/load/awesometanks2/",
       "thumbnail": "/files/load/awesometanks2/IMG_5282.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 27,
@@ -248,7 +248,7 @@
       "tags": [],
       "path": "/files/load/boxing-random/",
       "thumbnail": "/files/load/boxing-random/512x512.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 28,
@@ -256,7 +256,7 @@
       "tags": [],
       "path": "/files/load/soccerrandom/",
       "thumbnail": "/files/load/soccerrandom/unnamed.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 29,
@@ -264,7 +264,7 @@
       "tags": [],
       "path": "/files/load/bloonstd/",
       "thumbnail": "/files/load/bloonstd/bloonstd.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 30,
@@ -272,7 +272,7 @@
       "tags": [],
       "path": "/files/load/bloonstd2/",
       "thumbnail": "/files/load/bloonstd2/bloonstd2.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 31,
@@ -280,7 +280,7 @@
       "tags": [],
       "path": "/files/load/bloonstd3/",
       "thumbnail": "/files/load/bloonstd3/IMG_5313.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 32,
@@ -288,7 +288,7 @@
       "tags": [],
       "path": "/files/load/bloonstd4/",
       "thumbnail": "/files/load/bloonstd4/IMG_5314.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 33,
@@ -296,7 +296,7 @@
       "tags": [],
       "path": "/files/load/bad-ice-cream/",
       "thumbnail": "/files/load/bad-ice-cream/bad-ice-cream.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 34,
@@ -304,7 +304,7 @@
       "tags": [],
       "path": "/files/load/bad-ice-cream-2/",
       "thumbnail": "/files/load/bad-ice-cream-2/bad-ice-cream-2.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 35,
@@ -312,7 +312,7 @@
       "tags": [],
       "path": "/files/load/bad-ice-cream-3/",
       "thumbnail": "/files/load/bad-ice-cream-3/bad-ice-cream-3.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 36,
@@ -320,7 +320,7 @@
       "tags": [],
       "path": "/files/load/melonplayground/",
       "thumbnail": "/files/load/melonplayground/IMG_5304.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 37,
@@ -328,7 +328,7 @@
       "tags": [],
       "path": "/files/load/angry-sharks/",
       "thumbnail": "/files/load/angry-sharks/assets/favicon/icon-512x512.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 38,
@@ -336,7 +336,7 @@
       "tags": [],
       "path": "/files/load/breakingthebank/",
       "thumbnail": "/files/load/breakingthebank/breakingthebank.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 39,
@@ -344,7 +344,7 @@
       "tags": [],
       "path": "/files/load/noob-steve-parkour/",
       "thumbnail": "/files/load/noob-steve-parkour/512x512.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 40,
@@ -352,7 +352,7 @@
       "tags": [],
       "path": "/files/load/creativekillchamber/",
       "thumbnail": "/files/load/creativekillchamber/creativekillchamber.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 41,
@@ -360,7 +360,7 @@
       "tags": [],
       "path": "/files/load/soccerskills/",
       "thumbnail": "/files/load/soccerskills/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 42,
@@ -368,7 +368,7 @@
       "tags": [],
       "path": "/files/load/gravity-soccer/",
       "thumbnail": "/files/load/gravity-soccer/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 43,
@@ -376,7 +376,7 @@
       "tags": [],
       "path": "/files/load/lolbeans/",
       "thumbnail": "/files/load/lolbeans/IMG_5301.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 44,
@@ -384,7 +384,7 @@
       "tags": [],
       "path": "/files/load/learntofly/",
       "thumbnail": "/files/load/learntofly/icon.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 45,
@@ -392,7 +392,7 @@
       "tags": [],
       "path": "/files/load/learntofly 2/",
       "thumbnail": "/files/load/learntofly 2/IMG_5305.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 46,
@@ -400,7 +400,7 @@
       "tags": [],
       "path": "/files/load/learntofly3/",
       "thumbnail": "/files/load/learntofly3/IMG_5306.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 47,
@@ -408,7 +408,7 @@
       "tags": [],
       "path": "/files/load/flappy-bird/",
       "thumbnail": "/files/load/flappy-bird/assets/thumb.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 48,
@@ -416,7 +416,7 @@
       "tags": [],
       "path": "/files/load/ducklife/",
       "thumbnail": "/files/load/ducklife/IMG_5307.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 49,
@@ -424,7 +424,7 @@
       "tags": [],
       "path": "/files/load/ducklife2/",
       "thumbnail": "/files/load/ducklife2/IMG_5308.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 50,
@@ -432,7 +432,7 @@
       "tags": [],
       "path": "/files/load/ducklife3/",
       "thumbnail": "/files/load/ducklife3/IMG_5309.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 51,
@@ -440,7 +440,7 @@
       "tags": [],
       "path": "/files/load/ducklife4/",
       "thumbnail": "/files/load/ducklife4/IMG_5310.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 52,
@@ -448,7 +448,7 @@
       "tags": [],
       "path": "/files/load/interactivebuddy/",
       "thumbnail": "/files/load/interactivebuddy/IMG_5311.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 53,
@@ -456,7 +456,7 @@
       "tags": [],
       "path": "/files/load/redball/1.html",
       "thumbnail": "/files/load/redball/IMG_5315.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 54,
@@ -464,7 +464,7 @@
       "tags": [],
       "path": "/files/load/redball/2.html",
       "thumbnail": "/files/load/redball/IMG_5316.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 55,
@@ -472,7 +472,7 @@
       "tags": [],
       "path": "/files/load/redball/3.html",
       "thumbnail": "/files/load/redball/IMG_5317.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 56,
@@ -480,7 +480,7 @@
       "tags": [],
       "path": "/files/load/eaglercraft/",
       "thumbnail": "/files/load/eaglercraft/buddyholly.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 57,
@@ -488,7 +488,7 @@
       "tags": [],
       "path": "/files/load/precisionclient/",
       "thumbnail": "/files/load/precisionclient/logo.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 58,
@@ -496,7 +496,7 @@
       "tags": [],
       "path": "/files/load/guymayhem/",
       "thumbnail": "/files/load/guymayhem/icon.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 59,
@@ -504,7 +504,7 @@
       "tags": [],
       "path": "/files/load/gunmayhem2/",
       "thumbnail": "/files/load/gunmayhem2/gh2.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 60,
@@ -512,7 +512,7 @@
       "tags": [],
       "path": "/files/load/gunmayhemredux/",
       "thumbnail": "/files/load/gunmayhemredux/gunmayhemredux.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 61,
@@ -520,7 +520,7 @@
       "tags": [],
       "path": "/files/load/totm/",
       "thumbnail": "/files/load/totm/splash.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 62,
@@ -528,7 +528,7 @@
       "tags": [],
       "path": "/files/load/paperminecraft/Paper Minecraft v11.html",
       "thumbnail": "/files/load/paperminecraft/IMG_5319.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 63,
@@ -536,7 +536,7 @@
       "tags": [],
       "path": "/files/load/ma/",
       "thumbnail": "/files/load/ma/IMG_5320.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 64,
@@ -544,7 +544,7 @@
       "tags": [],
       "path": "/files/load/asmallworldcup/",
       "thumbnail": "/files/load/asmallworldcup/icon-256.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 65,
@@ -552,7 +552,7 @@
       "tags": [],
       "path": "/files/load/ovo/",
       "thumbnail": "/files/load/ovo/ovo.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 66,
@@ -560,7 +560,7 @@
       "tags": [],
       "path": "/files/load/burger-and-frights/",
       "thumbnail": "/files/load/burger-and-frights/baf.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 67,
@@ -568,7 +568,7 @@
       "tags": [],
       "path": "/files/load/papasburgeria/",
       "thumbnail": "/files/load/papasburgeria/splash.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 68,
@@ -576,7 +576,7 @@
       "tags": [],
       "path": "/files/load/papaspizzaria/",
       "thumbnail": "/files/load/papaspizzaria/papaspizzaria.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 69,
@@ -584,7 +584,7 @@
       "tags": [],
       "path": "/files/load/1/",
       "thumbnail": "/files/load/1/f1.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 70,
@@ -592,7 +592,7 @@
       "tags": [],
       "path": "/files/load/2/",
       "thumbnail": "/files/load/2/f2.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 71,
@@ -600,7 +600,7 @@
       "tags": [],
       "path": "/files/load/3/",
       "thumbnail": "/files/load/3/f3.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 72,
@@ -608,7 +608,7 @@
       "tags": [],
       "path": "/files/load/4/",
       "thumbnail": "/files/load/4/f4.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 73,
@@ -616,7 +616,7 @@
       "tags": [],
       "path": "/files/load/fnaw/",
       "thumbnail": "/files/load/fnaw/five-nights-at-winston-s.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 74,
@@ -624,7 +624,7 @@
       "tags": [],
       "path": "/files/load/blockblast/",
       "thumbnail": "/files/load/blockblast/s.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 75,
@@ -632,7 +632,7 @@
       "tags": [],
       "path": "/files/load/google-snake/",
       "thumbnail": "/files/load/google-snake/img/snake.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 76,
@@ -640,7 +640,7 @@
       "tags": [],
       "path": "/files/load/8ball/game.html",
       "thumbnail": "/files/load/8ball/iconnew.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 77,
@@ -648,7 +648,7 @@
       "tags": [],
       "path": "/files/load/age-of-war/",
       "thumbnail": "/files/load/age-of-war/icon.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 78,
@@ -656,7 +656,7 @@
       "tags": [],
       "path": "/files/load/alienhominid/",
       "thumbnail": "/files/load/alienhominid/niggersinfected.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 79,
@@ -664,7 +664,7 @@
       "tags": [],
       "path": "/files/load/amazing-rope-police/",
       "thumbnail": "/files/load/amazing-rope-police/splash.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 80,
@@ -672,7 +672,7 @@
       "tags": [],
       "path": "/files/load/angrybirds/",
       "thumbnail": "/files/load/angrybirds/logo.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 81,
@@ -680,7 +680,7 @@
       "tags": [],
       "path": "/files/load/astray/",
       "thumbnail": "/files/load/astray/astray.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 82,
@@ -688,7 +688,7 @@
       "tags": [],
       "path": "/files/load/bloxorz/",
       "thumbnail": "/files/load/bloxorz/bloxorz.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 83,
@@ -696,7 +696,7 @@
       "tags": [],
       "path": "/files/load/bounceback/",
       "thumbnail": "/files/load/bounceback/screenshot.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 84,
@@ -704,7 +704,7 @@
       "tags": [],
       "path": "/files/load/blocky-snakes/",
       "thumbnail": "/files/load/blocky-snakes/icon.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 85,
@@ -712,7 +712,7 @@
       "tags": [],
       "path": "/files/load/subwaysurfers/",
       "thumbnail": "/files/load/subwaysurfers/img/FirstAvatar.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 86,
@@ -720,7 +720,7 @@
       "tags": [],
       "path": "/files/load/geometrydash/Geometry Dash v1.html",
       "thumbnail": "/files/load/geometrydash/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 87,
@@ -728,7 +728,7 @@
       "tags": [],
       "path": "/files/load/geometrydashmeltdown/Geometry Dash Meltdown.html",
       "thumbnail": "/files/load/geometrydashmeltdown/gdmd.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 88,
@@ -736,7 +736,7 @@
       "tags": [],
       "path": "/files/load/geometrydashsubzero/Geometry Dash Subzero.html",
       "thumbnail": "/files/load/geometrydashsubzero/gdsz.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 89,
@@ -744,7 +744,7 @@
       "tags": [],
       "path": "/files/load/geometrydashworld/Geometry Dash World Toxic Factory.html",
       "thumbnail": "/files/load/geometrydashworld/gdw.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 90,
@@ -752,7 +752,7 @@
       "tags": [],
       "path": "/files/load/stick-merge/",
       "thumbnail": "/files/load/stick-merge/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 91,
@@ -760,7 +760,7 @@
       "tags": [],
       "path": "/files/load/retro-bowl/",
       "thumbnail": "/files/load/retro-bowl/img/icon.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 92,
@@ -768,7 +768,7 @@
       "tags": [],
       "path": "/files/load/rbcollege/",
       "thumbnail": "/files/load/rbcollege/unnamed.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 93,
@@ -776,7 +776,7 @@
       "tags": [],
       "path": "/files/load/core-ball/",
       "thumbnail": "/files/load/core-ball/coreball.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 94,
@@ -784,7 +784,7 @@
       "tags": [],
       "path": "/files/load/deepest-sword/",
       "thumbnail": "/files/load/deepest-sword/deepestsword.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 95,
@@ -792,7 +792,7 @@
       "tags": [],
       "path": "/files/load/3dnoobdestroyer/",
       "thumbnail": "/files/load/3dnoobdestroyer/3d-noob-destroyer.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 96,
@@ -800,7 +800,7 @@
       "tags": [],
       "path": "/files/load/smashkarts/index.html",
       "thumbnail": "/files/load/smashkarts/smashkarts.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 97,
@@ -808,7 +808,7 @@
       "tags": [],
       "path": "/files/load/pokemongames/pokemonruby/",
       "thumbnail": "/files/load/pokemongames/pokemonruby/pokemon ruby.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 98,
@@ -816,7 +816,7 @@
       "tags": [],
       "path": "/files/load/quake/",
       "thumbnail": "/files/load/quake/splash.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 99,
@@ -824,7 +824,7 @@
       "tags": [],
       "path": "/files/nzp-gay/index.html",
       "thumbnail": "/files/nzp-gay/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 100,
@@ -832,7 +832,7 @@
       "tags": [],
       "path": "/files/lofi-room/index.html",
       "thumbnail": "/files/lofi-room/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 101,
@@ -840,7 +840,7 @@
       "tags": [],
       "path": "/files/keylimba/index.html",
       "thumbnail": "/files/keylimba/splash.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 102,
@@ -848,7 +848,7 @@
       "tags": [],
       "path": "/files/monkeymart/file/index.html",
       "thumbnail": "/files/monkeymart/file/bg_loading.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 103,
@@ -856,7 +856,7 @@
       "tags": [],
       "path": "/files/highway-traffic/file/index.html",
       "thumbnail": "/files/highway-traffic/splash.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 104,
@@ -864,7 +864,7 @@
       "tags": [],
       "path": "/files/pokemon-firered/index.html",
       "thumbnail": "/files/pokemon-firered/splash.webp",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 105,
@@ -872,7 +872,7 @@
       "tags": [],
       "path": "/files/snowrider-3d/index.html",
       "thumbnail": "/files/snowrider-3d/splash.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 106,
@@ -880,7 +880,7 @@
       "tags": [],
       "path": "/files/cluster-rush/index.html",
       "thumbnail": "/files/cluster-rush/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 107,
@@ -888,7 +888,7 @@
       "tags": [],
       "path": "/files/superhot/index.html",
       "thumbnail": "/files/superhot/game/splash.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 108,
@@ -896,7 +896,7 @@
       "tags": [],
       "path": "/files/funnyshooter2/index.html",
       "thumbnail": "/files/funnyshooter2/funnyshooter2.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 109,
@@ -904,7 +904,7 @@
       "tags": [],
       "path": "/files/cookieclicker/index.html",
       "thumbnail": "/files/cookieclicker/game/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 110,
@@ -912,7 +912,7 @@
       "tags": [],
       "path": "/files/super-star-car/index.html",
       "thumbnail": "/files/super-star-car/splash.avif",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 111,
@@ -920,7 +920,7 @@
       "tags": [],
       "path": "/files/offBrandFortnite/index.html",
       "thumbnail": "/files/offBrandFortnite/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 112,
@@ -928,7 +928,7 @@
       "tags": [],
       "path": "/files/racing-limits/index.html",
       "thumbnail": "/files/racing-limits/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 113,
@@ -936,7 +936,7 @@
       "tags": [],
       "path": "/files/run3/index.html",
       "thumbnail": "/files/run3/favicon.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 114,
@@ -944,7 +944,7 @@
       "tags": [],
       "path": "/files/slope/game.html",
       "thumbnail": "/files/slope/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 115,
@@ -952,7 +952,7 @@
       "tags": [],
       "path": "/files/drive-mad/index.html",
       "thumbnail": "/files/drive-mad/webapp/logo.avif",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 116,
@@ -960,7 +960,7 @@
       "tags": [],
       "path": "/files/tag/index.html",
       "thumbnail": "/files/tag/splash.avif",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 117,
@@ -968,7 +968,7 @@
       "tags": [],
       "path": "/files/adcap/index.html",
       "thumbnail": "/files/adcap/splash.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 118,
@@ -976,7 +976,7 @@
       "tags": [],
       "path": "/files/polytrack/index.html",
       "thumbnail": "/files/polytrack/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 119,
@@ -984,7 +984,7 @@
       "tags": [],
       "path": "/files/ragdoll-archers/index.html",
       "thumbnail": "/files/ragdoll-archers/logo.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 120,
@@ -992,7 +992,7 @@
       "tags": [],
       "path": "/files/couch2048/game/index.html",
       "thumbnail": "/files/couch2048/game/splash.jpg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 121,
@@ -1000,7 +1000,7 @@
       "tags": [],
       "path": "/files/slow-roads/index.html",
       "thumbnail": "/files/slow-roads/splash.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 122,
@@ -1008,7 +1008,7 @@
       "tags": [],
       "path": "/files/basketrandom/index.html",
       "thumbnail": "/files/basketrandom/splash.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 123,
@@ -1016,7 +1016,7 @@
       "tags": [],
       "path": "/files/2048/index.html",
       "thumbnail": "/files/2048/2048.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 124,
@@ -1024,7 +1024,7 @@
       "tags": [],
       "path": "/files/1v1lol/index.html",
       "thumbnail": "/files/1v1lol/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 125,
@@ -1032,7 +1032,7 @@
       "tags": [],
       "path": "/files/rocket-league/index.html",
       "thumbnail": "/files/rocket-league/splash.jpeg",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 126,
@@ -1040,7 +1040,7 @@
       "tags": [],
       "path": "/files/hypercars/index.html",
       "thumbnail": "/files/hypercars/splash.png",
-      "externalAsset": false
+      "externalAsset": true
     },
     {
       "id": 127,
@@ -1048,6 +1048,17 @@
       "tags": [],
       "path": "/files/skidibi/index.html",
       "thumbnail": "/files/skidibi/splash.avif",
+      "externalAsset": true
+    },
+    {
+      "id": 128,
+      "name": "Hassan's Arcade",
+      "tags": [
+        "arcade",
+        "collection"
+      ],
+      "path": "/games/hassan-arcade.html",
+      "thumbnail": "https://amplify8.neocities.org/images%206/IGB-SGQ_KeyArt_1.webp",
       "externalAsset": false
     }
   ]
