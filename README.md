@@ -14,7 +14,7 @@ A sleek, single-page GC portal with Games, Chat, and a browser workspace.
 Hypackel game files continue loading from `hypackellite.github.io`. The full 127-game asset set is about 2.9 GB and is not copied into this repository. The `somecoolgames` repository contains a games directory page, not standalone game files; its 107 game cards are listed individually and open their original hosted URLs.
 
 ## Run
-Open `index.html` from a local static server or deploy the repository to Vercel. To host the full Hypackel game files from this Windows PC, run `run-local.ps1`; it will sparse-clone the Hypackel `files/` directory under your Windows Local AppData folder (about 2.9 GB, outside the synced repo) and serve this site on `http://127.0.0.1:8787` while serving game files on a separate local port. The Vercel chat and proxy services remain remote.
+Open `index.html` from a local static server or deploy the repository to Vercel. To host the full Hypackel game files from this Windows PC, run `run-local.ps1`; it will sparse-clone the Hypackel `files/` directory under `%LOCALAPPDATA%\hypackellite.github.io` (about 2.9 GB, outside the synced repo) and serve this site on `http://127.0.0.1:8787` while serving game files on a separate local port. The Vercel chat and proxy services remain remote.
 
 ## Browser notes
 The browser uses Ultraviolet and BareMux from their public package CDN and the configured Wisp relay. Some destinations may still block proxying or embedding. Do not use this to bypass paywalls, account controls, or access restrictions.
