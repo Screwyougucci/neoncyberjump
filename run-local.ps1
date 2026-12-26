@@ -7,7 +7,7 @@ if (-not $Node) { throw "Node.js is required. Install Node.js 20 or newer, then 
 if (-not $Git) { throw "Git for Windows is required to download the game files." }
 
 $AssetRoot = Join-Path $env:LOCALAPPDATA "hypackellite.github.io"
-$SampleGame = "files\geodash\index.html"
+$SampleGame = "files\drive-mad\index.html"
 if (-not (Test-Path (Join-Path $AssetRoot $SampleGame))) {
     $PackagesRoot = Join-Path $env:LOCALAPPDATA "Packages"
     if (Test-Path $PackagesRoot) {
