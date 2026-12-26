@@ -74,10 +74,10 @@ fn arcade() -> Html {
         <section class="rust-grid">{for visible.iter().map(|game|{
           let id=game.id;let title=game.name.clone();let url=asset(&game.path,game.external_asset);
           let thumb=asset(&game.thumbnail,game.external_asset);
-          let playing=playing.clone();let favorites=favorites.clone();let selected=selected.clone();
+          let playing=playing.clone();let favorites=favorites.clone();
           let is_fav=favorites.contains(&id);
           html!{<article class="rust-card">
-             <button class="rust-play" aria-label={format!("Play {title}")} onclick={Callback::from(move |_|playing.set(Some(game.clone())))}>
+             <button class="rust-play" aria-label={format!("Play {title}")} onclick={Callback::from({let game=game.clone();move |_|playing.set(Some(game.clone()))})}>
                <span class="rust-art"><img loading="lazy" src={thumb} alt=""/><b>{"▶"}</b></span><span class="rust-name">{title.clone()}</span><small>{category(game)}</small>
              </button>
              <button class="rust-favorite" aria-label="Toggle favorite" aria-pressed={is_fav.to_string()} onclick={Callback::from(move |_|{let mut next=(*favorites).clone();if !next.insert(id){next.remove(&id);}favorites.set(next);})}>{if is_fav {"★"} else {"☆"}}</button>
