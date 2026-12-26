@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const SOURCE='https://hypackellite.github.io';
 const LOCAL_SOURCE='http://127.0.0.1:8788';
-const localHost=/^(localhost|127\\.0\\.0\\.1)$/.test(window.location.hostname);
+const localHost=window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1';
 const root=document.getElementById('view-games');
 if(!root)return;
 const grid=document.getElementById('arcade-grid');
@@ -19,7 +19,7 @@ let games=[];
 let activeCategory='All';
 let favorites=new Set(JSON.parse(localStorage.getItem('gc-game-favorites')||'[]'));
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const assetUrl=(path,external)=>/^https?:\/\//i.test(path)?path:new URL(path,external?SOURCE:window.location.origin+'/').href;
+const assetUrl=(path,external)=>{if(!path)return '';if(/^https?:\/\//i.test(path))return path;const base=external?(localHost?LOCAL_SOURCE:SOURCE):(window.location.origin+'/');return new URL(path,base).href;};
 function categoryFor(game){
  const text=(game.name+' '+(game.category||'')+' '+(game.tags||[]).join(' ')).toLowerCase();
  if(/2 player|2-player|two player|duo|fireboy|soccer random|boxing random|basket random/.test(text))return '2 Player';
