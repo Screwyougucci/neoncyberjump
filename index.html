@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090b"><title>GC — Your web, your way</title>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="games.css">\n<link rel="stylesheet" href="rust-arcade/arcade.css">
 <link rel="stylesheet" href="easter-eggs.css">
 </head>
 <body>
@@ -38,20 +38,10 @@
 <div class="browser-foot"><span id="browser-status">Loading original GC browser…</span><span>GC Proxy · Existing browser engine</span></div>
 </div>
 </section>
-<section class="view" id="view-games">
-<div class="arcade-layout">
-<div class="arcade-banner"><div class="arcade-banner-copy"><span class="arcade-topline">GC ARCADE · COMMUNITY LIBRARY</span><h2>Pick a game.<br><em>Make it a good one.</em></h2><p>Jump into quick plays, co-op favorites, puzzlers, racers, and more.</p></div><span class="arcade-count" id="arcade-count">LOADING GAMES</span></div>
-<div class="arcade-toolbar"><label class="arcade-search-wrap"><span aria-hidden="true">⌕</span><input class="arcade-search" id="arcade-search" type="search" placeholder="Search 234 games..." autocomplete="off" aria-label="Search games"></label><select class="arcade-select" id="arcade-sort" aria-label="Sort games"><option value="featured">Featured order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="favorites">Favorites first</option></select><button class="arcade-random" id="arcade-random" type="button">Surprise me ↗</button></div>
-<div class="arcade-categories" id="arcade-categories" aria-label="Game categories"><button class="arcade-chip active" data-category="All" type="button">All games</button><button class="arcade-chip" data-category="Arcade" type="button">Arcade</button><button class="arcade-chip" data-category="Action" type="button">Action</button><button class="arcade-chip" data-category="Puzzle" type="button">Puzzle</button><button class="arcade-chip" data-category="Racing" type="button">Racing</button><button class="arcade-chip" data-category="2 Player" type="button">2 Player</button><button class="arcade-chip" data-category="Favorites" type="button">Favorites ★</button></div>
-<div class="arcade-results"><span id="arcade-result-label">LOADING CATALOG</span><span>127 HYPACKEL · 107 FROM YOUR COLLECTION</span></div>
-<div class="arcade-grid" id="arcade-grid"></div>
-<p class="arcade-credit">Game library and assets provided by <a href="https://github.com/hypackellite/hypackellite.github.io" target="_blank" rel="noopener">Hypackel</a>.</p>
-</div>
-<dialog class="game-dialog" id="game-dialog"><div class="game-dialog-head"><h3 class="game-dialog-title" id="game-dialog-title">Game</h3><a id="game-open-original" href="#" target="_blank" rel="noopener">Open original ↗</a><button id="game-dialog-close" type="button">Close</button></div><iframe id="game-player" title="Selected game" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; autoplay; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe></dialog>
-</section>
+<section class="view" id="view-games"><div id="arcade-rust-app"><p class="rust-loading">Loading GC Arcade…</p></div></section>
 <section class="view" id="view-chat"><div class="panel chat-panel"><div class="panel-heading"><div><span class="eyebrow">GC COMMUNITY</span><h2>Say hello.</h2><p class="muted">Keep it kind. Keep it GC.</p></div><span class="service-chip"><i class="live-dot"></i> Community chat</span></div><div class="chat-identity"><label for="chat-name">Your display name</label><input id="chat-name" maxlength="24" placeholder="Choose a name"></div><div id="chat-log" class="chat-log" aria-live="polite"><div class="empty-chat"><span>◌</span><h3>Welcome to GC Chat</h3><p>Messages will appear here.</p></div></div><form id="chat-form" class="chat-compose"><input id="chat-input" maxlength="300" placeholder="Write a message…" autocomplete="off"><span id="char-count">0 / 300</span><button class="primary">Send ↗</button></form><div id="chat-status" class="chat-status">Connecting to chat…</div></div></section>
 </main></div>
-<script src="games.js"></script>
+<script type="module">import init from "./rust-arcade/dist/rust_arcade.js"; init();</script>
 <script src="app.js"></script>
 <script src="easter-eggs.js" defer></script>
 </body></html>
