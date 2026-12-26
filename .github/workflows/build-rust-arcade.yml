@@ -1,0 +1,36 @@
+name: Build Rust Arcade
+on:
+  push:
+    branches: [codex/gc-games-refresh]
+    paths:
+      - "rust-arcade/**"
+      - "index.html"
+      - ".github/workflows/build-rust-arcade.yml"
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust-arcade/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-arcade/Cargo.lock') }}
+      - name: Install Trunk
+        run: cargo install trunk --locked
+      - name: Build Rust WebAssembly app
+        working-directory: rust-arcade
+        run: trunk build --release --dist dist
+      - name: Publish built app for Vercel
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build Rust arcade WebAssembly assets"
+          file_pattern: rust-arcade/dist
