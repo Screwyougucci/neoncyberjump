@@ -1,5 +1,7 @@
 (()=>{'use strict';
 const SOURCE='https://hypackellite.github.io';
+const LOCAL_SOURCE='http://127.0.0.1:8788';
+const localHost=/^(localhost|127\\.0\\.0\\.1)$/.test(window.location.hostname);
 const root=document.getElementById('view-games');
 if(!root)return;
 const grid=document.getElementById('arcade-grid');
@@ -19,12 +21,12 @@ let favorites=new Set(JSON.parse(localStorage.getItem('gc-game-favorites')||'[]'
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const assetUrl=(path,external)=>/^https?:\/\//i.test(path)?path:new URL(path,external?SOURCE:window.location.origin+'/').href;
 function categoryFor(game){
- const text=(game.name+' '+(game.tags||[]).join(' ')).toLowerCase();
+ const text=(game.name+' '+(game.category||'')+' '+(game.tags||[]).join(' ')).toLowerCase();
  if(/2 player|2-player|two player|duo|fireboy|soccer random|boxing random|basket random/.test(text))return '2 Player';
  if(/racing|car|slope|road|traffic|subway|drive mad|rocket|rider|drift/.test(text))return 'Racing';
  if(/riddle|2048|block|snake|bloxorz|core ball|puzzle|cookie clicker|astray/.test(text))return 'Puzzle';
  if(/gun|shooter|quake|fnaf|combat|battle|madness|superhot|zombie|hominid|tanks|archer/.test(text))return 'Action';
- if(/fireboy|geometry dash|space waves|flappy|run 3|ovo|sword|adcap|clicker/.test(text))return 'Arcade';
+ if(/fireboy|geometry dash|space waves|flappy|run 3|ovo|sword|adcap|clicker|funny/.test(text))return 'Arcade';
  return 'Arcade';
 }
 function visibleGames(){
