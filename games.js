@@ -17,7 +17,7 @@ let games=[];
 let activeCategory='All';
 let favorites=new Set(JSON.parse(localStorage.getItem('gc-game-favorites')||'[]'));
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const assetUrl=path=>new URL(path,SOURCE).href;
+const assetUrl=(path,external)=>/^https?:\/\//i.test(path)?path:new URL(path,external?SOURCE:window.location.origin+'/').href;
 function categoryFor(game){
  const text=(game.name+' '+(game.tags||[]).join(' ')).toLowerCase();
  if(/2 player|2-player|two player|duo|fireboy|soccer random|boxing random|basket random/.test(text))return '2 Player';
@@ -55,7 +55,7 @@ function render(){
   const art=document.createElement('span');
   art.className='game-art';
   const img=document.createElement('img');
-  img.loading='lazy';img.decoding='async';img.alt='';img.src=assetUrl(game.thumbnail);
+  img.loading='lazy';img.decoding='async';img.alt='';img.src=assetUrl(game.thumbnail,game.externalAsset);
   img.onerror=()=>{img.remove();art.classList.add('art-fallback');};
   const play=document.createElement('span');play.className='game-play';play.textContent='▶';
   const fav=document.createElement('button');
@@ -72,7 +72,7 @@ function render(){
  grid.append(fragment);
 }
 function launch(game){
- const url=assetUrl(game.path);
+ const url=assetUrl(game.path,game.externalAsset);
  title.textContent=game.name;
  openLink.href=url;
  player.src=url;
