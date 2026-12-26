@@ -1,0 +1,47 @@
+#view-games{--arcade-lime:#c6ff5b;--arcade-violet:#a78bfa}
+.arcade-layout{display:grid;gap:24px}
+.arcade-banner{position:relative;overflow:hidden;min-height:220px;padding:clamp(25px,5vw,48px);border:1px solid #484a38;border-radius:20px;background:radial-gradient(ellipse at 84% 28%,#c6ff5b33,transparent 29%),linear-gradient(124deg,#191e14,#111513 62%,#1c2420)}
+.arcade-banner:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #c6ff5b35;border-radius:50%;right:8%;top:4%;box-shadow:0 0 0 22px #c6ff5b08,0 0 0 48px #c6ff5b06}
+.arcade-banner-copy{position:relative;z-index:1;max-width:650px}
+.arcade-banner h2{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-2.5px;margin:12px 0 8px}
+.arcade-banner h2 em{font-style:normal;color:var(--arcade-lime)}
+.arcade-banner p{margin:0;color:#bbb;max-width:520px;font-size:13px}
+.arcade-topline{display:flex;align-items:center;gap:9px;color:#d0ff87;font:10px "DM Mono",monospace;letter-spacing:1.4px}
+.arcade-count{position:absolute;right:28px;bottom:25px;z-index:1;color:#d6edaa;font:11px "DM Mono",monospace}
+.arcade-toolbar{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.arcade-search-wrap{position:relative;flex:1;min-width:min(100%,260px)}
+.arcade-search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#929a8d;font-size:18px}
+.arcade-search{width:100%;min-height:48px;padding:0 16px 0 43px;border:1px solid #383c37;border-radius:12px;background:#111412;color:#fff;font:500 13px Manrope,system-ui,sans-serif;outline:none}
+.arcade-search:focus{border-color:#b4e85b;box-shadow:0 0 0 3px #c6ff5b1c}
+.arcade-select,.arcade-random{min-height:48px;padding:0 15px;border-radius:12px;border:1px solid #383c37;background:#111412;color:#e9ece6;font:600 12px Manrope,system-ui,sans-serif}
+.arcade-random{cursor:pointer;background:#c6ff5b;color:#10140b;border-color:#c6ff5b}
+.arcade-random:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.arcade-categories{display:flex;gap:8px;overflow:auto;padding:2px 0 5px;scrollbar-width:thin}
+.arcade-chip{flex:0 0 auto;border:1px solid #353a35;background:#141714;color:#aaa;border-radius:999px;padding:8px 13px;font:600 11px Manrope,system-ui,sans-serif;cursor:pointer;transition:.18s ease}
+.arcade-chip:hover,.arcade-chip.active{background:#c6ff5b;color:#11150b;border-color:#c6ff5b}
+.arcade-results{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#969b95;font:10px "DM Mono",monospace;letter-spacing:.7px}
+.arcade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.game-card{min-width:0;overflow:hidden;border:1px solid #292d29;border-radius:15px;background:linear-gradient(155deg,#191c19,#111311);cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;text-align:left;color:inherit;padding:0}
+.game-card:hover{transform:translateY(-4px);border-color:#708a43;box-shadow:0 14px 32px #0005}
+.game-art{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#283021,#171a17)}
+.game-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.game-card:hover .game-art img{transform:scale(1.045)}
+.game-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0009);pointer-events:none}
+.game-play{position:absolute;z-index:1;left:12px;bottom:11px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#c6ff5b;color:#10140b;font-size:14px;box-shadow:0 3px 15px #0008}
+.game-favorite{position:absolute;z-index:2;right:10px;top:10px;width:33px;height:33px;border-radius:50%;border:1px solid #ffffff50;background:#121412a8;color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(9px)}
+.game-favorite[aria-pressed="true"]{color:#c6ff5b;border-color:#c6ff5b}
+.game-meta{padding:12px 13px 13px}
+.game-name{margin:0;min-height:38px;font-size:13px;line-height:1.4;font-weight:750;letter-spacing:-.2px}
+.game-category{display:inline-flex;margin-top:8px;padding:4px 8px;border:1px solid #343a31;border-radius:999px;color:#abb59f;font:9px "DM Mono",monospace;letter-spacing:.4px}
+.arcade-empty{padding:50px 20px;text-align:center;border:1px dashed #41463c;border-radius:16px;color:#aeb4aa}
+.arcade-empty strong{display:block;color:#fff;font-size:15px;margin-bottom:5px}
+.arcade-credit{margin:4px 0 0;color:#81877d;font-size:10px}
+.game-dialog{width:min(1200px,96vw);height:min(850px,94vh);padding:0;border:1px solid #50564a;border-radius:16px;background:#0d100d;color:#fff;box-shadow:0 30px 100px #000b}
+.game-dialog::backdrop{background:#050605d9;backdrop-filter:blur(8px)}
+.game-dialog-head{height:58px;display:flex;align-items:center;gap:12px;padding:0 15px;border-bottom:1px solid #292e29}
+.game-dialog-title{margin:0;flex:1;font-size:14px}
+.game-dialog-head a,.game-dialog-head button{color:#d8e0d2;background:#181c18;border:1px solid #343a33;border-radius:9px;padding:8px 11px;font:600 11px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.game-dialog iframe{display:block;width:100%;height:calc(100% - 58px);border:0;background:#fff}
+@media(max-width:1100px){.arcade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.arcade-banner{min-height:195px}.arcade-banner:after{right:-12%;top:13%}.arcade-count{right:19px;bottom:17px}.arcade-toolbar{align-items:stretch}.arcade-select,.arcade-random{flex:1}.game-meta{padding:10px}.game-name{font-size:12px}.game-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}}
+@media(max-width:420px){.arcade-grid{grid-template-columns:1fr}.game-card{display:grid;grid-template-columns:120px 1fr;min-height:94px}.game-art{height:100%;aspect-ratio:auto}.game-name{min-height:0}.arcade-banner h2{letter-spacing:-1.5px}}
