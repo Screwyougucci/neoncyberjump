@@ -6,7 +6,7 @@ $Git = Get-Command git -ErrorAction SilentlyContinue
 if (-not $Node) { throw "Node.js is required. Install Node.js 20 or newer, then run this script again." }
 if (-not $Git) { throw "Git for Windows is required to download the game files." }
 
-$AssetRoot = Join-Path $ProjectRoot "local-assets\hypackellite.github.io"
+$AssetRoot = Join-Path $env:LOCALAPPDATA "GC-Arcade\hypackellite.github.io"
 $FilesRoot = Join-Path $AssetRoot "files"
 if (-not (Test-Path (Join-Path $AssetRoot ".git"))) {
     if (Test-Path $AssetRoot) {
