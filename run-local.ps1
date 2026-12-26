@@ -18,7 +18,7 @@ if (-not (Test-Path (Join-Path $AssetRoot ".git"))) {
     if ($LASTEXITCODE -ne 0) { throw "The Hypackel download failed." }
 }
 
-& $Git.Source -C $AssetRoot sparse-checkout set files
+& $Git.Source -c "safe.directory=$AssetRoot" -C $AssetRoot sparse-checkout set files
 if ($LASTEXITCODE -ne 0) { throw "Could not prepare the local game files." }
 if (-not (Test-Path $FilesRoot)) { throw "The local files/ folder was not created." }
 
