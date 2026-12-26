@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="module">
+import init, * as bindings from '/rust_arcade-7f1d9752e19cf78b.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/rust_arcade-1846c837a3497ce8_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script><link rel="modulepreload" href="/rust_arcade-7f1d9752e19cf78b.js" crossorigin="anonymous" integrity="sha384-KjGERIaczMiDFqRMHSsTf9l+23zXY9grDPPCiLH+fCQVQdOZvQEdDk++ilLUMWAy"><link rel="preload" href="/rust_arcade-1846c837a3497ce8_bg.wasm" crossorigin="anonymous" integrity="sha384-E1J+rv+i6tRdUjIcYpm2u6duOi+Ah6Fv5vj1rqZvr29L2W4qugkEWNtWJq864JQB" as="fetch" type="application/wasm"></head><body><div id="rust-build"></div></body></html>
