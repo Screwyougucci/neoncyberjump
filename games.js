@@ -18,15 +18,13 @@ const randomButton=document.getElementById('arcade-random');
 let games=[];
 let activeCategory='All';
 let favorites=new Set(JSON.parse(localStorage.getItem('gc-game-favorites')||'[]'));
-const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const assetUrl=(path,external)=>{if(!path)return '';if(/^https?:\/\//i.test(path))return path;const base=external?(localHost?LOCAL_SOURCE:SOURCE):(window.location.origin+'/');return new URL(path,base).href;};
+const assetUrl=(path,external)=>{if(!path)return '';if(/^https?:\\/\\//i.test(path))return path;const base=external?(localHost?LOCAL_SOURCE:SOURCE):(window.location.origin+'/');return new URL(path,base).href;};
 function categoryFor(game){
  const text=(game.name+' '+(game.category||'')+' '+(game.tags||[]).join(' ')).toLowerCase();
  if(/2 player|2-player|two player|duo|fireboy|soccer random|boxing random|basket random/.test(text))return '2 Player';
  if(/racing|car|slope|road|traffic|subway|drive mad|rocket|rider|drift/.test(text))return 'Racing';
  if(/riddle|2048|block|snake|bloxorz|core ball|puzzle|cookie clicker|astray/.test(text))return 'Puzzle';
  if(/gun|shooter|quake|fnaf|combat|battle|madness|superhot|zombie|hominid|tanks|archer/.test(text))return 'Action';
- if(/fireboy|geometry dash|space waves|flappy|run 3|ovo|sword|adcap|clicker|funny/.test(text))return 'Arcade';
  return 'Arcade';
 }
 function visibleGames(){
@@ -49,13 +47,12 @@ function render(){
  if(!list.length){grid.innerHTML='<div class="arcade-empty"><strong>No games found</strong>Try another title or category.</div>';return;}
  const fragment=document.createDocumentFragment();
  list.forEach(game=>{
-  const category=categoryFor(game);
-  const card=document.createElement('button');
+  const card=document.createElement('article');
   card.className='game-card';
-  card.type='button';
+  card.tabIndex=0;
+  card.setAttribute('role','button');
   card.setAttribute('aria-label','Play '+game.name);
-  const art=document.createElement('span');
-  art.className='game-art';
+  const art=document.createElement('span');art.className='game-art';
   const img=document.createElement('img');
   img.loading='lazy';img.decoding='async';img.alt='';img.src=assetUrl(game.thumbnail,game.externalAsset);
   img.onerror=()=>{img.remove();art.classList.add('art-fallback');};
@@ -66,38 +63,27 @@ function render(){
   art.append(img,play,fav);
   const meta=document.createElement('span');meta.className='game-meta';
   const name=document.createElement('span');name.className='game-name';name.textContent=game.name;
-  const pill=document.createElement('span');pill.className='game-category';pill.textContent=category;
+  const pill=document.createElement('span');pill.className='game-category';pill.textContent=categoryFor(game);
   meta.append(name,pill);card.append(art,meta);
   card.addEventListener('click',()=>launch(game));
+  card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();launch(game);}});
   fragment.append(card);
  });
  grid.append(fragment);
 }
 function launch(game){
  const url=assetUrl(game.path,game.externalAsset);
- title.textContent=game.name;
- openLink.href=url;
- player.src=url;
- if(typeof dialog.showModal==='function')dialog.showModal();
- else window.open(url,'_blank','noopener');
+ title.textContent=game.name;openLink.href=url;player.src=url;
+ if(typeof dialog.showModal==='function')dialog.showModal();else window.open(url,'_blank','noopener');
 }
 categories.addEventListener('click',event=>{
- const button=event.target.closest('[data-category]');
- if(!button)return;
+ const button=event.target.closest('[data-category]');if(!button)return;
  activeCategory=button.dataset.category;
- categories.querySelectorAll('.arcade-chip').forEach(chip=>chip.classList.toggle('active',chip===button));
- render();
+ categories.querySelectorAll('.arcade-chip').forEach(chip=>chip.classList.toggle('active',chip===button));render();
 });
-search.addEventListener('input',render);
-sort.addEventListener('change',render);
-randomButton.addEventListener('click',()=>{
- const list=visibleGames();
- if(list.length)launch(list[Math.floor(Math.random()*list.length)]);
-});
+search.addEventListener('input',render);sort.addEventListener('change',render);
+randomButton.addEventListener('click',()=>{const list=visibleGames();if(list.length)launch(list[Math.floor(Math.random()*list.length)]);});
 document.getElementById('game-dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{player.src='about:blank';});
-fetch('games.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json();}).then(data=>{
- games=Array.isArray(data.games)?data.games:[];
- render();
-}).catch(()=>{resultCount.textContent='CATALOG UNAVAILABLE';grid.innerHTML='<div class="arcade-empty"><strong>Games could not load</strong>Refresh the page and try again.</div>';});
+fetch('games.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json();}).then(data=>{games=Array.isArray(data.games)?data.games:[];render();}).catch(()=>{resultCount.textContent='CATALOG UNAVAILABLE';grid.innerHTML='<div class="arcade-empty"><strong>Games could not load</strong>Refresh the page and try again.</div>';});
 })();
