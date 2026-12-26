@@ -24,8 +24,9 @@ jobs:
             ~/.cargo/git
             rust-arcade/target
           key: ${{ runner.os }}-cargo-${{ hashFiles('rust-arcade/Cargo.lock') }}
-      - name: Install Trunk
-        run: cargo install trunk --locked
+      - uses: jetli/trunk-action@v0.5.0
+        with:
+          version: latest
       - name: Build Rust WebAssembly app
         working-directory: rust-arcade
         run: trunk build --release --dist dist
