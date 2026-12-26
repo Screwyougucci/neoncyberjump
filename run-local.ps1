@@ -7,6 +7,17 @@ if (-not $Node) { throw "Node.js is required. Install Node.js 20 or newer, then 
 if (-not $Git) { throw "Git for Windows is required to download the game files." }
 
 $AssetRoot = Join-Path $env:LOCALAPPDATA "hypackellite.github.io"
+$SampleGame = "files\geodash\index.html"
+if (-not (Test-Path (Join-Path $AssetRoot $SampleGame))) {
+    $PackagesRoot = Join-Path $env:LOCALAPPDATA "Packages"
+    if (Test-Path $PackagesRoot) {
+        $ExistingCache = Get-ChildItem -LiteralPath $PackagesRoot -Directory -Filter "OpenAI.Codex_*" |
+            ForEach-Object { Join-Path $_.FullName "LocalCache\Local\hypackellite.github.io" } |
+            Where-Object { Test-Path (Join-Path $_ $SampleGame) } |
+            Select-Object -First 1
+        if ($ExistingCache) { $AssetRoot = $ExistingCache }
+    }
+}
 $FilesRoot = Join-Path $AssetRoot "files"
 if (-not (Test-Path (Join-Path $AssetRoot ".git"))) {
     if (Test-Path $AssetRoot) {
