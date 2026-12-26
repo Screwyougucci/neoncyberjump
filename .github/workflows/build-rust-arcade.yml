@@ -29,7 +29,7 @@ jobs:
           version: latest
       - name: Build Rust WebAssembly app
         working-directory: rust-arcade
-        run: trunk build --release --dist dist
+        run: trunk build --release --dist dist --public-url /rust-arcade/dist/ --filehash false
       - name: Publish built app for Vercel
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
